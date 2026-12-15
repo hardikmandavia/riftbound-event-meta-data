@@ -6,7 +6,7 @@
  */
 
 import type { BoundRiftEvent, BoundRiftEventData, BoundRiftListedEvent, BoundRiftMatch } from './boundrift.ts';
-import { BO3_SHARE, MATCH_FIELDS, MIN_PLAYERS, PLAYER_FIELDS, SCHEMA, type CardSummary, type EventFile, type Match, type Player } from './event.ts';
+import { BO3_SHARE, MATCH_FIELDS, MIN_PLAYERS, MIN_SWISS_ROUNDS, PLAYER_FIELDS, SCHEMA, type CardSummary, type EventFile, type Match, type Player } from './event.ts';
 import type { TopDeckLocation } from './topdeck.ts';
 
 /** Published event IDs carry the source, so a BoundRift event can never collide with a TopDeck one. */
@@ -29,8 +29,8 @@ export function rejectListed(e: BoundRiftListedEvent): string | null {
 export function rejectDetail(event: BoundRiftEvent): string | null {
   if (event.gameplayFormatName && event.gameplayFormatName !== 'Constructed') return `format is ${event.gameplayFormatName}`;
   if (event.lifecycleStatus !== 'EVENT_FINISHED') return `status is ${event.lifecycleStatus}`;
-  if (swissPhases(event).length === 0) return 'no Swiss rounds';
-  if (!cutPhase(event)) return 'no top cut';
+  const swiss = swissRoundCount(event);
+  if (swiss < MIN_SWISS_ROUNDS) return `${swiss} Swiss rounds`;
   return null;
 }
 
@@ -59,7 +59,18 @@ function swissPhases(event: BoundRiftEvent) {
   return (event.phases ?? []).filter((p) => p.roundType === 'SWISS');
 }
 
-/** The top cut: PlayRiftbound calls it SINGLE_ELIMINATION, UVS RANKED_SINGLE_ELIMINATION. */
+/**
+ * How many Swiss rounds the event played: its rounds in Swiss phases, or, when the record
+ * lists no rounds, the rounds its Swiss phases were set up for.
+ */
+function swissRoundCount(event: BoundRiftEvent): number {
+  const swiss = swissPhases(event);
+  const ids = new Set(swiss.map((p) => p.id));
+  const played = (event.rounds ?? []).filter((r) => ids.has(r.phaseId)).length;
+  return played || swiss.reduce((n, p) => n + (p.numberOfRounds ?? 0), 0);
+}
+
+/** The top cut, if there is one: PlayRiftbound calls it SINGLE_ELIMINATION, UVS RANKED_SINGLE_ELIMINATION. */
 function cutPhase(event: BoundRiftEvent) {
   return event.phases?.find((p) => p.roundType.includes('ELIMINATION'));
 }

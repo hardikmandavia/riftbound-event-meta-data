@@ -53,7 +53,10 @@ function event(overrides: Partial<TopDeckEvent> = {}): TopDeckEvent {
 
 test('qualifying events pass, others say why not', () => {
   assert.equal(rejectReason(event()), null);
-  assert.equal(rejectReason(event({ topCut: 0 })), 'no top cut');
+  assert.equal(rejectReason(event({ topCut: 0 })), null, 'a top cut is not required');
+  assert.equal(rejectReason(event({ swissNum: 5 })), null);
+  assert.equal(rejectReason(event({ swissNum: 4 })), '4 Swiss rounds');
+  assert.equal(rejectReason(event({ swissNum: undefined })), '0 Swiss rounds');
   assert.equal(rejectReason(event({ standings: event().standings.slice(0, 50) })), '50 players');
   assert.match(rejectReason(event({ rounds: [{ round: 1, tables: [table('p0', 'p1', 'p0', [1, 0])] }] }))!, /best-of-3/);
 });

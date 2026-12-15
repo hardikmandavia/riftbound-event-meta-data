@@ -16,7 +16,8 @@ Anything showing this data must credit both with a visible link; TopDeck's
 
 ## Which events
 
-Constructed events with **more than 100 players**, **Swiss rounds and a top cut**, and
+Constructed events with **more than 100 players**, **at least 5 Swiss rounds** (a top cut is not
+required; an event without one has `topCut: 0`), and
 **best-of-3 matches**, in person or online. An event is only published once every match is reported.
 
 **Only the formats that matter are kept:** the one in force now, the one before it, and anything

@@ -108,7 +108,8 @@ test('reads a UVS event: Swiss over two days, then a ranked single-elimination c
       ],
     }),
   });
-  assert.equal(rejectDetail(uvs.event), null);
+  // The two days' Swiss are counted together: one round each makes two.
+  assert.equal(rejectDetail(uvs.event), '2 Swiss rounds');
   const file = buildBoundRiftEventFile(uvs);
   assert.equal(file.swissRounds, 2);
   assert.equal(file.topCut, 8);
@@ -128,10 +129,20 @@ test('takes the same qualifying rules as TopDeck events', () => {
   running.matches.get(102)![0].status = 'IN_PROGRESS';
   assert.equal(rejectData(running), 'not finished');
 
-  assert.equal(rejectDetail(event()), null);
-  assert.equal(rejectDetail(event({ gameplayFormatName: 'Sealed' })), 'format is Sealed');
-  assert.equal(rejectDetail(event({ phases: [event().phases[0]] })), 'no top cut');
-  assert.equal(rejectDetail(event({ lifecycleStatus: 'EVENT_IN_PROGRESS' })), 'status is EVENT_IN_PROGRESS');
+  const swissRounds = (n: number, cut = true): Partial<BoundRiftEvent> => ({
+    phases: [
+      { id: SWISS, orderInPhases: 1, roundType: 'SWISS', numberOfRounds: n },
+      ...(cut ? [{ id: CUT, orderInPhases: 2, roundType: 'SINGLE_ELIMINATION', numberOfRounds: 1 }] : []),
+    ],
+    rounds: Array.from({ length: n }, (_, i) => ({ id: 101 + i, phaseId: SWISS, roundNumber: i + 1, roundType: 'SWISS' })),
+  });
+  assert.equal(rejectDetail(event(swissRounds(5))), null);
+  assert.equal(rejectDetail(event(swissRounds(5, false))), null, 'a top cut is not required');
+  assert.equal(rejectDetail(event(swissRounds(4))), '4 Swiss rounds');
+  assert.equal(rejectDetail(event()), '2 Swiss rounds');
+  assert.equal(rejectDetail(event({ ...swissRounds(6), rounds: [] })), null, 'falls back to the rounds the phases were set up for');
+  assert.equal(rejectDetail(event({ ...swissRounds(5), gameplayFormatName: 'Sealed' })), 'format is Sealed');
+  assert.equal(rejectDetail(event({ ...swissRounds(5), lifecycleStatus: 'EVENT_IN_PROGRESS' })), 'status is EVENT_IN_PROGRESS');
 });
 
 test('fetches only UVS and PlayRiftbound events, never TopDeck’s again or China’s', () => {
@@ -158,4 +169,14 @@ test('places the venue by the address’s country, as TopDeck events are', () =>
   assert.equal(regionOf(at('Hong Kong', 22.3, 114.2), config), 'Other');
   // No address: the coordinates are all there is.
   assert.equal(regionOf(at(null, 31.2, 121.5), config), 'CN');
+});
+
+test('an event with no top cut publishes with a cut of 0 and only Swiss rounds', () => {
+  const swissOnly = data(120, {
+    event: event({ phases: [event().phases[0]], rounds: event().rounds.filter((r) => r.phaseId === SWISS) }),
+  });
+  const file = buildBoundRiftEventFile(swissOnly);
+  assert.equal(file.topCut, 0);
+  assert.equal(file.swissRounds, 2);
+  assert.deepEqual([...new Set(file.matches.map((m) => m[0]))], [1, 2]);
 });

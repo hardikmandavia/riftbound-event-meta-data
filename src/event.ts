@@ -11,6 +11,9 @@ export const SCHEMA = 1;
 
 export const MIN_PLAYERS = 101;
 
+/** Fewest Swiss rounds an event may have. A top cut is not required. */
+export const MIN_SWISS_ROUNDS = 5;
+
 /** Share of decided matches that must have gone to 2 game wins for an event to count as Bo3. */
 export const BO3_SHARE = 0.8;
 
@@ -21,8 +24,8 @@ export function rejectReason(event: TopDeckEvent): string | null {
   if (event.format !== 'Constructed') return `format is ${event.format}`;
   const players = playerIds(event).size;
   if (players < MIN_PLAYERS) return `${players} players`;
-  if (!event.swissNum) return 'no Swiss rounds';
-  if (!event.topCut) return 'no top cut';
+  const swiss = event.swissNum ?? 0;
+  if (swiss < MIN_SWISS_ROUNDS) return `${swiss} Swiss rounds`;
   const tables = event.rounds.flatMap((round) => round.tables).filter((t) => t.players?.length === 2);
   if (tables.some((t) => t.status && t.status !== 'Completed' && t.status !== 'Bye')) return 'not finished';
   const scored = tables.filter((t) => t.winner_id && t.winner_id !== 'Draw' && t.winner_games != null);
