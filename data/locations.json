@@ -35,6 +35,12 @@
     "lat": 45.56017,
     "lng": 18.67713
   },
+  "br-2120075695": {
+    "city": "Mississauga",
+    "country": "Canada",
+    "lat": 43.639927,
+    "lng": -79.71526
+  },
   "br-2120092382": {
     "city": null,
     "country": "Singapore 574386",
@@ -71,6 +77,14 @@
     "lat": 28.4286,
     "lng": -81.46879
   },
+  "budapest-showdown-lunar-revel-challenge-standard": {
+    "name": "World Mall, Budapest, Szentmihályi út 167-169, 1152 Magyarország",
+    "city": "Budapest",
+    "state": null,
+    "country": "Hungary",
+    "lat": 47.549118,
+    "lng": 19.147796
+  },
   "budapest-showdown-main-event": {
     "name": "World Mall, Budapest, Szentmihályi út 167-169, 1152 Magyarország",
     "city": "Budapest",
@@ -78,6 +92,14 @@
     "country": "Hungary",
     "lat": 47.549118,
     "lng": 19.147796
+  },
+  "ccs-50000-riftbound-invitational-event": {
+    "name": "9700 Bissonnet St #1500, Houston, TX 77036, United States",
+    "city": "Houston",
+    "state": "Texas",
+    "country": "United States",
+    "lat": 29.677287,
+    "lng": -95.54654
   },
   "convergence-4": {
     "name": "https://discord.gg/2WpCcy7PFU",
@@ -102,6 +124,22 @@
     "country": "United States",
     "lat": 38.5778,
     "lng": -121.48919
+  },
+  "novariftbounds-online-showdown-5": {
+    "name": "https://discord.gg/Vfuy6NFyg",
+    "city": null,
+    "state": null,
+    "country": null,
+    "lat": null,
+    "lng": null
+  },
+  "riftbound-10000-cash-tournament-pro-play-summit": {
+    "name": "The Baltimore Convention Center, 1 W Pratt St, Baltimore, MD 21201, USA",
+    "city": "Baltimore",
+    "state": "Maryland",
+    "country": "United States",
+    "lat": 39.285851,
+    "lng": -76.618374
   },
   "riftbound-showdown-manila-2026": {
     "name": "The Elements at Centris, J2RR+JC4, Diliman, Quezon City, Metro Manila, Philippines",

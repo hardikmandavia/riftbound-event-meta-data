@@ -9,7 +9,7 @@
       "provisional": false,
       "wave": "2026-09-18",
       "label": "Radiance",
-      "events": 9
+      "events": 11
     },
     {
       "id": "RAD+2026-11-23",
@@ -18,10 +18,26 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 8
+      "events": 11
     }
   ],
   "events": [
+    {
+      "tid": "riftbound-10000-cash-tournament-pro-play-summit",
+      "name": "Riftbound $10,000 Cash Tournament @ Pro-Play Summit: Baltimore",
+      "date": 1797084000,
+      "players": 64,
+      "matches": 173,
+      "swissRounds": 6,
+      "topCut": 16,
+      "region": "NA",
+      "country": "United States",
+      "city": "Baltimore",
+      "period": "RAD+2026-11-23",
+      "file": "events/riftbound-10000-cash-tournament-pro-play-summit.json",
+      "source": "topdeck",
+      "url": "https://topdeck.gg/event/riftbound-10000-cash-tournament-pro-play-summit"
+    },
     {
       "tid": "br-2120125006",
       "name": "Riftbound North American Regional Championships",
@@ -53,6 +69,22 @@
       "file": "events/convergence-v.json",
       "source": "topdeck",
       "url": "https://topdeck.gg/event/convergence-v"
+    },
+    {
+      "tid": "br-2120075695",
+      "name": "Kanzen Games - Radiance 4K Tournament - Dec 5th @ 11AM",
+      "date": 1796486400,
+      "players": 57,
+      "matches": 175,
+      "swissRounds": 7,
+      "topCut": 0,
+      "region": "NA",
+      "country": "Canada",
+      "city": "Mississauga",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120075695.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117582759727392170"
     },
     {
       "tid": "br-2120034534",
@@ -119,6 +151,22 @@
       "url": "https://events.playriftbound.com/en-US/events/117674743511819787"
     },
     {
+      "tid": "budapest-showdown-lunar-revel-challenge-standard",
+      "name": "Budapest Showdown - Lunar Revel Challenge - Standard",
+      "date": 1795941600,
+      "players": 81,
+      "matches": 228,
+      "swissRounds": 7,
+      "topCut": 0,
+      "region": "EU",
+      "country": "Hungary",
+      "city": "Budapest",
+      "period": "RAD+2026-11-23",
+      "file": "events/budapest-showdown-lunar-revel-challenge-standard.json",
+      "source": "topdeck",
+      "url": "https://topdeck.gg/event/budapest-showdown-lunar-revel-challenge-standard"
+    },
+    {
       "tid": "budapest-showdown-main-event",
       "name": "Budapest Showdown - Main event",
       "date": 1795852800,
@@ -149,6 +197,22 @@
       "file": "events/riftbound-showdown-manila-2026.json",
       "source": "topdeck",
       "url": "https://topdeck.gg/event/riftbound-showdown-manila-2026"
+    },
+    {
+      "tid": "ccs-50000-riftbound-invitational-event",
+      "name": "CCS $50,000 Riftbound Invitational Event + LCQs",
+      "date": 1794679200,
+      "players": 92,
+      "matches": 231,
+      "swissRounds": 7,
+      "topCut": 16,
+      "region": "NA",
+      "country": "United States",
+      "city": "Houston",
+      "period": "RAD+2026-09-18",
+      "file": "events/ccs-50000-riftbound-invitational-event.json",
+      "source": "topdeck",
+      "url": "https://topdeck.gg/event/ccs-50000-riftbound-invitational-event"
     },
     {
       "tid": "br-1227196",
@@ -293,6 +357,22 @@
       "file": "events/br-1222298.json",
       "source": "boundrift",
       "url": "https://boundrift.com/events/1222298"
+    },
+    {
+      "tid": "novariftbounds-online-showdown-5",
+      "name": "NovaRiftbound's $2,000 Online Showdown 5",
+      "date": 1792335600,
+      "players": 74,
+      "matches": 182,
+      "swissRounds": 7,
+      "topCut": 8,
+      "region": "Online",
+      "country": null,
+      "city": null,
+      "period": "RAD+2026-09-18",
+      "file": "events/novariftbounds-online-showdown-5.json",
+      "source": "topdeck",
+      "url": "https://topdeck.gg/event/novariftbounds-online-showdown-5"
     }
   ]
 }
