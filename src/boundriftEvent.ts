@@ -5,7 +5,7 @@
  * Pure: no I/O.
  */
 
-import type { BoundRiftEvent, BoundRiftEventData, BoundRiftListedEvent, BoundRiftMatch } from './boundrift.ts';
+import type { BoundRiftEvent, BoundRiftEventData, BoundRiftListedEvent, BoundRiftMatch, BoundRiftStanding } from './boundrift.ts';
 import { BO3_SHARE, MATCH_FIELDS, MIN_PLAYERS, structureReason, PLAYER_FIELDS, SCHEMA, type CardSummary, type EventFile, type Match, type Player } from './event.ts';
 import type { TopDeckLocation } from './topdeck.ts';
 
@@ -14,11 +14,21 @@ export function boundRiftTid(id: number): string {
   return `br-${id}`;
 }
 
-/** Sources BoundRift carries that are fetched here. TopDeck's own come from TopDeck; Chinese events publish no match results. */
+/** Sources BoundRift carries that are fetched here with their matches. TopDeck's own come from TopDeck. */
 const SOURCES = new Set(['uvs', 'playriftbound']);
+
+/**
+ * Sources fetched for their final standings alone: China's official events (loltcg) publish
+ * each player's rank and Legend, but no matches, no records and no top cut.
+ */
+export const STANDINGS_SOURCES = new Set(['loltcg']);
 
 /** Why a listed event is not worth asking about, or null. Costs no request. */
 export function rejectListed(e: BoundRiftListedEvent): string | null {
+  if (STANDINGS_SOURCES.has(e.source)) {
+    if (e.lifecycleStatus && e.lifecycleStatus !== 'EVENT_FINISHED') return `status is ${e.lifecycleStatus}`;
+    return null;
+  }
   if (!SOURCES.has(e.source)) return `source is ${e.source}`;
   if (e.lifecycleStatus && e.lifecycleStatus !== 'EVENT_FINISHED') return `status is ${e.lifecycleStatus}`;
   if (e.matchesWithLegends === 0) return 'no matches with Legends';
@@ -32,6 +42,63 @@ export function rejectDetail(event: BoundRiftEvent): string | null {
   const structure = structureReason(swissRoundCount(event), cutPhase(event) !== undefined);
   if (structure) return structure;
   return null;
+}
+
+/** Why a standings-only event is ruled out, or null. No rounds or matches to judge, so only its format and standings. */
+export function rejectStandings(event: BoundRiftEvent, standings: BoundRiftStanding[], provisional: boolean): string | null {
+  if (event.gameplayFormatName && event.gameplayFormatName !== 'Constructed') return `format is ${event.gameplayFormatName}`;
+  if (event.lifecycleStatus !== 'EVENT_FINISHED') return `status is ${event.lifecycleStatus}`;
+  if (provisional) return 'standings are provisional';
+  const withLegend = new Set(standings.filter((s) => s.legendName).map((s) => s.playerId)).size;
+  if (withLegend < MIN_PLAYERS) return `${withLegend} players with a Legend`;
+  return null;
+}
+
+/**
+ * A standings-only event's file: each player's Legend and rank, no record (the source fills
+ * it with zeros, which would read as real), no matches, no top cut.
+ */
+export function buildStandingsEventFile(event: BoundRiftEvent, standings: BoundRiftStanding[]): EventFile {
+  const legends: string[] = [];
+  const legendIndex = (name: string | null | undefined): number => {
+    if (!name) return -1;
+    let i = legends.indexOf(name);
+    if (i < 0) i = legends.push(name) - 1;
+    return i;
+  };
+  const seen = new Set<number>();
+  const players: Player[] = [];
+  for (const s of [...standings].sort((a, b) => a.rank - b.rank)) {
+    if (seen.has(s.playerId)) continue;
+    seen.add(s.playerId);
+    players.push([legendIndex(s.legendName), s.rank, null, null, null, null, null, null]);
+  }
+  return {
+    schema: SCHEMA,
+    tid: boundRiftTid(event.id),
+    name: event.nameEn || event.name,
+    date: unixSeconds(event.startDatetime),
+    swissRounds: 0,
+    topCut: 0,
+    source: 'boundrift',
+    url: event.externalUrl || `https://boundrift.com/events/${event.id}`,
+    results: 'standings',
+    playerFields: PLAYER_FIELDS,
+    matchFields: MATCH_FIELDS,
+    legends,
+    players,
+    matches: [],
+  };
+}
+
+/**
+ * A Chinese event's place. Its address is the organiser's office, often in another city, so
+ * the country is China whatever it says, and the city is read from the English name
+ * ("Season 5 Regional Open - Qingdao", "City Challenge - Shanghai (Dec 12)").
+ */
+export function standingsLocation(event: BoundRiftEvent): TopDeckLocation {
+  const city = (event.nameEn ?? '').match(/-\s*([A-Za-z][A-Za-z' .]*?)\s*(?:\(|$)/)?.[1] ?? null;
+  return { city, country: 'China', lat: event.latitude ?? null, lng: event.longitude ?? null };
 }
 
 /** Why the results rule it out, or null: the same tests TopDeck's events pass. */

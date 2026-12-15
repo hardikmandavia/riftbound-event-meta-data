@@ -7,8 +7,11 @@ JSON, so the Riftbound Solo Queue app can read them without calling anyone's API
 - **[BoundRift](https://boundrift.com)**, through its public read-only API: official organised
   play, run on [UVS Games](https://uvsgames.com)' platform and, from late 2026, Riot's own
   [PlayRiftbound](https://events.playriftbound.com) (Regional Qualifiers and Championships,
-  Showdowns, store events). Its TopDeck and Chinese events are not taken from it: TopDeck's come
-  from TopDeck, and Chinese events publish no match results.
+  Showdowns, store events). Its TopDeck events are not taken from it: they come from TopDeck.
+  **China's official events** (its `loltcg` source) are taken for their **final standings
+  alone**: they publish each player's rank and Legend but no matches, records or top cut, so
+  they say who played what and who finished where, never who beat whom. They are marked
+  `"results": "standings"`.
 
 **Data provided by [TopDeck.gg](https://topdeck.gg) and [BoundRift](https://boundrift.com).**
 Anything showing this data must credit both with a visible link; TopDeck's
@@ -71,6 +74,10 @@ Read from `https://raw.githubusercontent.com/hardikmandavia/riftbound-event-meta
   `"Top 4"`, `"Top 2"`).
 - `result`: `1` player 1 won, `2` player 2 won, `0` draw, `-1` not reported.
 - `winnerGames` and `loserGames` are the winner's and loser's game wins; `null` for draws.
+- `"results": "standings"` (in the file and its index entry) marks a standings-only event:
+  `matches` is empty, `swissRounds` and `topCut` are `0`, and every player's record and
+  tiebreakers are `null`. Absent on events with matches. Use these for Legend shares and
+  placings, not for win rates. Their region is `CN`; the city comes from the English name.
 
 ### Format periods
 

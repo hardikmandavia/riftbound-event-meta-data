@@ -83,6 +83,12 @@ export type EventFile = {
   source?: 'topdeck' | 'boundrift';
   /** The event's own page. Absent on TopDeck's files: their page is built from the ID. */
   url?: string;
+  /**
+   * 'standings': the event published final standings with each player's Legend and nothing
+   * else — no matches, records or top cut (China's official events). Absent when there are
+   * matches. Good for who played what and who finished where, not for win rates.
+   */
+  results?: 'standings';
   playerFields: string[];
   matchFields: string[];
   legends: string[];

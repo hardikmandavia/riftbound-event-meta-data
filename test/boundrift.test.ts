@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { BoundRiftEvent, BoundRiftEventData, BoundRiftMatch, BoundRiftStanding } from '../src/boundrift.ts';
-import { boundRiftLocation, buildBoundRiftEventFile, rejectData, rejectDetail, rejectListed } from '../src/boundriftEvent.ts';
+import { boundRiftLocation, buildBoundRiftEventFile, buildStandingsEventFile, rejectData, rejectDetail, rejectListed, rejectStandings, standingsLocation } from '../src/boundriftEvent.ts';
 import { regionOf } from '../src/regions.ts';
 
 const SWISS = 11;
@@ -148,12 +148,14 @@ test('takes the same qualifying rules as TopDeck events', () => {
   assert.equal(rejectDetail(event({ ...swissRounds(5), lifecycleStatus: 'EVENT_IN_PROGRESS' })), 'status is EVENT_IN_PROGRESS');
 });
 
-test('fetches only UVS and PlayRiftbound events, never TopDeck’s again or China’s', () => {
+test('fetches UVS and PlayRiftbound events, and China’s for their standings, never TopDeck’s again', () => {
   const listed = { id: 1, name: 'x', startDatetime: '2026-12-01', lifecycleStatus: 'EVENT_FINISHED', matchesWithLegends: 400 };
   assert.equal(rejectListed({ ...listed, source: 'uvs' }), null);
   assert.equal(rejectListed({ ...listed, source: 'playriftbound' }), null);
   assert.equal(rejectListed({ ...listed, source: 'topdeck' }), 'source is topdeck');
-  assert.equal(rejectListed({ ...listed, source: 'loltcg' }), 'source is loltcg');
+  // China's report no matches with Legends at all, and are still wanted for their standings.
+  assert.equal(rejectListed({ ...listed, source: 'loltcg', matchesWithLegends: 0 }), null);
+  assert.equal(rejectListed({ ...listed, source: 'loltcg', lifecycleStatus: 'EVENT_IN_PROGRESS' }), 'status is EVENT_IN_PROGRESS');
   assert.equal(rejectListed({ ...listed, source: 'uvs', matchesWithLegends: 0 }), 'no matches with Legends');
 });
 
@@ -182,4 +184,48 @@ test('an event with no top cut publishes with a cut of 0 and only Swiss rounds',
   assert.equal(file.topCut, 0);
   assert.equal(file.swissRounds, 2);
   assert.deepEqual([...new Set(file.matches.map((m) => m[0]))], [1, 2]);
+});
+
+test('a Chinese event publishes its standings alone: Legend and rank, no record, no matches', () => {
+  const china = event({
+    id: 2100000114,
+    name: '第五赛季区域公开赛 青岛站',
+    nameEn: 'Season 5 Regional Open - Qingdao',
+    location: '上海市, 徐汇区',
+    latitude: 35.92,
+    longitude: 120.2,
+    source: 'loltcg',
+    phases: [{ id: 1, orderInPhases: 1, roundType: 'SWISS', numberOfRounds: 1 }],
+    rounds: [{ id: 2, phaseId: 1, roundNumber: 1, roundType: 'SWISS' }],
+  });
+  const standings: BoundRiftStanding[] = Array.from({ length: 60 }, (_, i) => ({
+    rank: 60 - i,
+    playerId: 900 + i,
+    wins: 0,
+    losses: 0,
+    draws: 0,
+    legendName: i === 0 ? null : legendOf(i),
+  }));
+
+  assert.equal(rejectStandings(china, standings, false), null);
+  assert.equal(rejectStandings(china, standings, true), 'standings are provisional');
+  assert.equal(rejectStandings(china, standings.slice(0, 40), false), '39 players with a Legend');
+
+  const file = buildStandingsEventFile(china, standings);
+  assert.equal(file.name, 'Season 5 Regional Open - Qingdao');
+  assert.equal(file.results, 'standings');
+  assert.deepEqual(file.matches, []);
+  assert.equal(file.topCut, 0);
+  assert.equal(file.swissRounds, 0);
+  assert.equal(file.players.length, 60);
+  // In rank order, with the source's all-zero records left out rather than published as 0–0.
+  assert.deepEqual(file.players[0].slice(1), [1, null, null, null, null, null, null]);
+  assert.equal(file.legends[file.players[0][0]], legendOf(59));
+  assert.equal(file.players[59][0], -1);
+
+  const place = standingsLocation(china);
+  assert.equal(place.country, 'China');
+  assert.equal(place.city, 'Qingdao');
+  assert.equal(regionOf(place, { countries: { CN: ['China'] }, boxes: {} } as never), 'CN');
+  assert.equal(standingsLocation(event({ nameEn: 'City Challenge - Shanghai (Dec 12)' })).city, 'Shanghai');
 });

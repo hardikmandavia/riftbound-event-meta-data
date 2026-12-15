@@ -29,6 +29,276 @@
     "lat": 48.69369,
     "lng": 9.192669
   },
+  "br-2100000079": {
+    "city": "Suzhou",
+    "country": "China",
+    "lat": 31.369345,
+    "lng": 120.63669
+  },
+  "br-2100000080": {
+    "city": "Shenzhen",
+    "country": "China",
+    "lat": 22.53584,
+    "lng": 114.06208
+  },
+  "br-2100000081": {
+    "city": "Fuzhou",
+    "country": "China",
+    "lat": 26.084412,
+    "lng": 119.30016
+  },
+  "br-2100000082": {
+    "city": "Shenyang",
+    "country": "China",
+    "lat": 41.800896,
+    "lng": 123.4692
+  },
+  "br-2100000083": {
+    "city": "Beijing",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000084": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.324013,
+    "lng": 121.48331
+  },
+  "br-2100000085": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000086": {
+    "city": "Xi'an",
+    "country": "China",
+    "lat": 34.268,
+    "lng": 108.96371
+  },
+  "br-2100000087": {
+    "city": "Hangzhou",
+    "country": "China",
+    "lat": 30.244781,
+    "lng": 120.029594
+  },
+  "br-2100000088": {
+    "city": "Foshan",
+    "country": "China",
+    "lat": 22.760582,
+    "lng": 113.27087
+  },
+  "br-2100000089": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.20648,
+    "lng": 121.52838
+  },
+  "br-2100000090": {
+    "city": "Tianjin",
+    "country": "China",
+    "lat": 39.13848,
+    "lng": 117.1727
+  },
+  "br-2100000091": {
+    "city": "Chengdu",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000092": {
+    "city": "Wuhan",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000093": {
+    "city": "Beijing",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000094": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 23.034552,
+    "lng": 113.29336
+  },
+  "br-2100000095": {
+    "city": "Harbin",
+    "country": "China",
+    "lat": 45.87656,
+    "lng": 126.5599
+  },
+  "br-2100000096": {
+    "city": "Changsha",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000097": {
+    "city": "Nanjing",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000098": {
+    "city": "Jinan",
+    "country": "China",
+    "lat": 36.65989,
+    "lng": 117.036865
+  },
+  "br-2100000099": {
+    "city": "Beijing",
+    "country": "China",
+    "lat": 39.997135,
+    "lng": 116.477844
+  },
+  "br-2100000100": {
+    "city": "Chongqing",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000101": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.24297,
+    "lng": 121.47217
+  },
+  "br-2100000102": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 23.135113,
+    "lng": 113.32783
+  },
+  "br-2100000104": {
+    "city": "Ningbo",
+    "country": "China",
+    "lat": 29.762197,
+    "lng": 121.638245
+  },
+  "br-2100000105": {
+    "city": null,
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000106": {
+    "city": null,
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000107": {
+    "city": null,
+    "country": "China",
+    "lat": 29.764513,
+    "lng": 121.63859
+  },
+  "br-2100000108": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000109": {
+    "city": "Suzhou",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000110": {
+    "city": "Shenyang",
+    "country": "China",
+    "lat": 41.81273,
+    "lng": 123.432816
+  },
+  "br-2100000111": {
+    "city": "Chengdu",
+    "country": "China",
+    "lat": 30.576464,
+    "lng": 104.06152
+  },
+  "br-2100000112": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 23.133938,
+    "lng": 113.29252
+  },
+  "br-2100000113": {
+    "city": "Beijing",
+    "country": "China",
+    "lat": 40.089924,
+    "lng": 116.350235
+  },
+  "br-2100000114": {
+    "city": "Qingdao",
+    "country": "China",
+    "lat": 35.92164,
+    "lng": 120.202576
+  },
+  "br-2100000115": {
+    "city": null,
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000116": {
+    "city": null,
+    "country": "China",
+    "lat": 35.921696,
+    "lng": 120.20185
+  },
+  "br-2100000117": {
+    "city": null,
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000118": {
+    "city": "Tianjin",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
+  "br-2100000119": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.239468,
+    "lng": 121.43707
+  },
+  "br-2100000120": {
+    "city": null,
+    "country": "China",
+    "lat": 36.823086,
+    "lng": 118.053375
+  },
+  "br-2100000121": {
+    "city": "Hefei",
+    "country": "China",
+    "lat": 31.732885,
+    "lng": 117.30136
+  },
+  "br-2100000122": {
+    "city": "Beijing",
+    "country": "China",
+    "lat": 40.10803,
+    "lng": 116.31446
+  },
+  "br-2100000123": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 22.949984,
+    "lng": 113.36286
+  },
+  "br-2100000124": {
+    "city": "Shenzhen",
+    "country": "China",
+    "lat": 22.535772,
+    "lng": 114.06211
+  },
   "br-2120034534": {
     "city": "Osijek",
     "country": "Croatia",

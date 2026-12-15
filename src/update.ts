@@ -19,8 +19,20 @@ import { buildCardSummary, buildEventFile, rejectReason, SCHEMA, MIN_PLAYERS, ty
 import { liveFormats, placeEvents, suspectedBans, type BansConfig, type LegendsConfig, type SetsConfig } from './periods.ts';
 import { regionOf, type RegionsConfig } from './regions.ts';
 import { eventInfo, searchEvents, sleep, type TopDeckLocation } from './topdeck.ts';
-import { eventDetail, fetchEventData, listEvents } from './boundrift.ts';
-import { boundRiftLocation, boundRiftTid, buildBoundRiftEventFile, emptyCardSummary, rejectData, rejectDetail, rejectListed } from './boundriftEvent.ts';
+import { eventDetail, eventStandings, fetchEventData, listEvents } from './boundrift.ts';
+import {
+  boundRiftLocation,
+  boundRiftTid,
+  buildBoundRiftEventFile,
+  buildStandingsEventFile,
+  emptyCardSummary,
+  rejectData,
+  rejectDetail,
+  rejectListed,
+  rejectStandings,
+  standingsLocation,
+  STANDINGS_SOURCES,
+} from './boundriftEvent.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'data');
@@ -144,6 +156,22 @@ async function fetchBoundRift(overrides: Overrides): Promise<Rejection[]> {
       continue;
     }
     try {
+      if (STANDINGS_SOURCES.has(listing.source)) {
+        const detail = await eventDetail(listing.id);
+        const { standings, provisional } = await eventStandings(listing.id);
+        const why = rejectStandings(detail, standings, provisional);
+        if (why) {
+          remember(remembered, tid, why, detail.lifecycleStatus);
+          rejected.push({ tid, name, reason: why });
+          continue;
+        }
+        writeJson(eventFile, buildStandingsEventFile(detail, standings));
+        writeJson(path.join(DATA, 'cards', `${tid}.json`), emptyCardSummary(tid));
+        locations[tid] = standingsLocation(detail);
+        delete remembered[tid];
+        console.log(`Wrote ${tid} (${detail.source}, standings only) ${detail.nameEn || name}`);
+        continue;
+      }
       const detail = await eventDetail(listing.id);
       const settings = rejectDetail(detail);
       if (settings) {
@@ -261,6 +289,7 @@ function rebuildIndex(overrides: Overrides, rejected: Rejection[] | null): void 
         file: `events/${e.tid}.json`,
         source: e.source ?? 'topdeck',
         url: e.url ?? `https://topdeck.gg/event/${e.tid}`,
+        ...(e.results ? { results: e.results } : {}),
       };
     })
     .sort((a, b) => b.date - a.date || a.tid.localeCompare(b.tid));
