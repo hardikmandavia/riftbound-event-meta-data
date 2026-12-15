@@ -31,3 +31,42 @@ None.
 | 2026-10-30 | CoolStuffCon Orlando 2026- Riftbound $5k | boundrift | 123 | NA | `RAD+2026-09-18` | placed by date: no decklists; before the 2026-11-23 bans by date (no decklists) |
 | 2026-10-24 | LDXP Sacramento - Riftbound Showdown 25k | topdeck | 757 | NA | `RAD+2026-09-18` | 93% of 723 decklists hold RAD cards; still plays Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder (banned 2026-11-23) |
 | 2026-10-23 | Melbourne Showdown 2026 | boundrift | 252 | Other | `RAD+2026-09-18` | placed by date: no decklists; before the 2026-11-23 bans by date (no decklists) |
+
+## Left out in this run
+
+- `br-892089` Pre-Regional Challenge - RQ Los Angeles Friday 1pm: no top cut
+- `br-892175` Super Nexus Night - RQ Los Angeles Friday 8pm: no matches with Legends
+- `br-892341` Secretlab Regional Rebound - RQ Los Angeles Sunday 11am: no top cut
+- `br-892339` 2v2 Champions of the Rift - RQ Los Angeles Sunday 10am: not best-of-3 (0% of matches won 2 games)
+- `br-951302` Showdown Series Bristol by Organized Play Events: no top cut
+- `br-892100` 2v2 Team Challenge - RQ Los Angeles Friday 2pm: no matches with Legends
+- `br-913592` RWT Collective - Pre LA RQ Super Nexus Night: no matches with Legends
+- `br-1024307` Daily Showdown Championship (FRIDAY): no top cut
+- `br-2120004704` Midnight Radiance Pre-Rift.  Biggest Pre-Rift in the world!: no matches with Legends
+- `br-2120035065` Cards Central x Slab Acad Mega Rift Weekend! @ One Punggol 18th Oct 3PM Session: no matches with Legends
+- `br-2120001855` Mega Rift Weekend (Radiance Pre-Rift) @ One Punggol: no matches with Legends
+- `br-2120043814` 401 Games Vaughan - Riftbound Radiance 5k: no matches with Legends
+- `br-2120019413` RWT Collective - Radiance Pre-Rift Event II: no matches with Legends
+- `br-2120035064` Cards Central x Slab Acad Mega Rift Weekend! @ One Punggol 18th Oct 12PM Session: no matches with Legends
+- `br-1024414` DAILYSHOWDOWN CHAMPIONSHIP (SUNDAY): no top cut
+- `br-2120004116` RWT Collective - Radiance Pre-Rift Event: no matches with Legends
+- `br-2120037491` Ultra Rapid Promo v2 @ Centrum MTG: no matches with Legends
+- `br-2120010573` Radiance Pre-Rift: no matches with Legends
+- `br-1227217` Super Nexus Night Friday 7:30pm - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-1247372` Friday Morning Riftbound Open Play: no matches with Legends
+- `br-1227188` Radiance Standard Challenge Friday 10:00am - Riftbound Regional Championship: Europe: no top cut
+- `br-1227196` Radiance Standard Challenge Sunday 9:00am - Riftbound Regional Championship: Europe: no top cut
+- `br-2120076822` Gen.G Showdown Series: no matches with Legends
+- `br-1226888` Radiance 2v2 Team Challenge Friday 11:00am - Riftbound Regional Championship: Europe: no top cut
+- `br-2120078234` DEMACIA - RUNES LEAGUE EVENTS - BOLOGNA: no matches with Legends
+- `br-1227240` 2v2 Team Constructed Saturday 11:00am - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-1231375` Team Trios Constructed Saturday 3:00pm - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-1227243` 2v2 Team Constructed Sunday 1:00pm - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-1227242` 2v2 Team Constructed Saturday 4:00pm - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-1231364` Constructed Free For All Saturday 5:00pm - Riftbound Regional Championship: Europe: no matches with Legends
+- `br-2120092382` Summoner's Challenge at Singapore Comic Con 2026: no top cut
+- `br-2120085013` Battleground城市賽 11月22日: no matches with Legends
+- `br-2120040201` [Mind/Blue Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
+- `br-2120115664` Gold Rush 2026 1v1 Saturday at BAYANIHAN CENTER: no matches with Legends
+- `br-2120115727` Nexus Night 2 @ PAX Unplugged: no matches with Legends
+- `br-2120115715` Nexus Night 1 @ PAX Unplugged: no matches with Legends
