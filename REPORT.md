@@ -45,3 +45,7 @@ None.
 | 2025-12-14 | Sunday $5,000 Riftbound: League of Legends TCG Tournament | 202 | NA | `OGN` | placed by date: decklists carry no set codes; still plays Fight or Flight, Scrapheap, Dreaming Tree (banned 2026-03-31) |
 | 2025-12-13 | Saturday $10,000 Riftbound: Leage of Legends TCG Tournament | 400 | NA | `OGN` | placed by date: decklists carry no set codes; still plays Fight or Flight, Scrapheap, Dreaming Tree (banned 2026-03-31) |
 | 2025-11-23 | CCS Riftbound $10,000 Tournament | 257 | NA | `OGN` | placed by date: decklists carry no set codes; still plays Fight or Flight, Scrapheap, Dreaming Tree (banned 2026-03-31) |
+
+## Left out in this run
+
+None.
