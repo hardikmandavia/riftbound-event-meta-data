@@ -6,7 +6,7 @@
  */
 
 import type { BoundRiftEvent, BoundRiftEventData, BoundRiftListedEvent, BoundRiftMatch } from './boundrift.ts';
-import { BO3_SHARE, MATCH_FIELDS, MIN_PLAYERS, MIN_SWISS_ROUNDS, PLAYER_FIELDS, SCHEMA, type CardSummary, type EventFile, type Match, type Player } from './event.ts';
+import { BO3_SHARE, MATCH_FIELDS, MIN_PLAYERS, structureReason, PLAYER_FIELDS, SCHEMA, type CardSummary, type EventFile, type Match, type Player } from './event.ts';
 import type { TopDeckLocation } from './topdeck.ts';
 
 /** Published event IDs carry the source, so a BoundRift event can never collide with a TopDeck one. */
@@ -29,8 +29,8 @@ export function rejectListed(e: BoundRiftListedEvent): string | null {
 export function rejectDetail(event: BoundRiftEvent): string | null {
   if (event.gameplayFormatName && event.gameplayFormatName !== 'Constructed') return `format is ${event.gameplayFormatName}`;
   if (event.lifecycleStatus !== 'EVENT_FINISHED') return `status is ${event.lifecycleStatus}`;
-  const swiss = swissRoundCount(event);
-  if (swiss < MIN_SWISS_ROUNDS) return `${swiss} Swiss rounds`;
+  const structure = structureReason(swissRoundCount(event), cutPhase(event) !== undefined);
+  if (structure) return structure;
   return null;
 }
 

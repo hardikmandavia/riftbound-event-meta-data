@@ -11,8 +11,21 @@ export const SCHEMA = 1;
 
 export const MIN_PLAYERS = 50;
 
-/** Fewest Swiss rounds an event may have. A top cut is not required. */
+/** Fewest Swiss rounds an event with no top cut may have. */
 export const MIN_SWISS_ROUNDS = 5;
+
+/** Fewest Swiss rounds an event with a top cut may have. */
+export const MIN_SWISS_ROUNDS_WITH_CUT = 3;
+
+/**
+ * Why an event's rounds rule it out, or null: it needs 5+ Swiss rounds, or 3+ and a top cut.
+ * Both sources use this.
+ */
+export function structureReason(swissRounds: number, hasTopCut: boolean): string | null {
+  if (swissRounds >= MIN_SWISS_ROUNDS) return null;
+  if (hasTopCut && swissRounds >= MIN_SWISS_ROUNDS_WITH_CUT) return null;
+  return hasTopCut ? `${swissRounds} Swiss rounds` : `${swissRounds} Swiss rounds and no top cut`;
+}
 
 /** Share of decided matches that must have gone to 2 game wins for an event to count as Bo3. */
 export const BO3_SHARE = 0.8;
@@ -24,8 +37,8 @@ export function rejectReason(event: TopDeckEvent): string | null {
   if (event.format !== 'Constructed') return `format is ${event.format}`;
   const players = playerIds(event).size;
   if (players < MIN_PLAYERS) return `${players} players`;
-  const swiss = event.swissNum ?? 0;
-  if (swiss < MIN_SWISS_ROUNDS) return `${swiss} Swiss rounds`;
+  const structure = structureReason(event.swissNum ?? 0, (event.topCut ?? 0) > 0);
+  if (structure) return structure;
   const tables = event.rounds.flatMap((round) => round.tables).filter((t) => t.players?.length === 2);
   if (tables.some((t) => t.status && t.status !== 'Completed' && t.status !== 'Bye')) return 'not finished';
   const scored = tables.filter((t) => t.winner_id && t.winner_id !== 'Draw' && t.winner_games != null);

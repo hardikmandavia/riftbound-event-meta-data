@@ -108,7 +108,7 @@ test('reads a UVS event: Swiss over two days, then a ranked single-elimination c
       ],
     }),
   });
-  // The two days' Swiss are counted together: one round each makes two.
+  // The two days' Swiss are counted together: one round each makes two, short of three.
   assert.equal(rejectDetail(uvs.event), '2 Swiss rounds');
   const file = buildBoundRiftEventFile(uvs);
   assert.equal(file.swissRounds, 2);
@@ -137,9 +137,11 @@ test('takes the same qualifying rules as TopDeck events', () => {
     ],
     rounds: Array.from({ length: n }, (_, i) => ({ id: 101 + i, phaseId: SWISS, roundNumber: i + 1, roundType: 'SWISS' })),
   });
-  assert.equal(rejectDetail(event(swissRounds(5))), null);
-  assert.equal(rejectDetail(event(swissRounds(5, false))), null, 'a top cut is not required');
-  assert.equal(rejectDetail(event(swissRounds(4))), '4 Swiss rounds');
+  // 5+ Swiss rounds with no cut, or 3+ with one.
+  assert.equal(rejectDetail(event(swissRounds(5, false))), null);
+  assert.equal(rejectDetail(event(swissRounds(4, false))), '4 Swiss rounds and no top cut');
+  assert.equal(rejectDetail(event(swissRounds(3))), null);
+  assert.equal(rejectDetail(event(swissRounds(2))), '2 Swiss rounds');
   assert.equal(rejectDetail(event()), '2 Swiss rounds');
   assert.equal(rejectDetail(event({ ...swissRounds(6), rounds: [] })), null, 'falls back to the rounds the phases were set up for');
   assert.equal(rejectDetail(event({ ...swissRounds(5), gameplayFormatName: 'Sealed' })), 'format is Sealed');
