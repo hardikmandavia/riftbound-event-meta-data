@@ -9,7 +9,7 @@
       "provisional": false,
       "wave": "2026-09-18",
       "label": "Radiance",
-      "events": 7
+      "events": 9
     },
     {
       "id": "RAD+2026-11-23",
@@ -18,7 +18,7 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 7
+      "events": 8
     }
   ],
   "events": [
@@ -69,6 +69,22 @@
       "file": "events/br-2120034534.json",
       "source": "boundrift",
       "url": "https://events.playriftbound.com/en-US/events/117325147776451146"
+    },
+    {
+      "tid": "br-2120092382",
+      "name": "Summoner's Challenge at Singapore Comic Con 2026",
+      "date": 1796439600,
+      "players": 126,
+      "matches": 392,
+      "swissRounds": 7,
+      "topCut": 0,
+      "region": "Other",
+      "country": "Singapore 574386",
+      "city": null,
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120092382.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117666424171593709"
     },
     {
       "tid": "br-2120093514",
@@ -135,6 +151,22 @@
       "url": "https://topdeck.gg/event/riftbound-showdown-manila-2026"
     },
     {
+      "tid": "br-1227196",
+      "name": "Radiance Standard Challenge Sunday 9:00am - Riftbound Regional Championship: Europe",
+      "date": 1794124800,
+      "players": 1208,
+      "matches": 2690,
+      "swissRounds": 6,
+      "topCut": 0,
+      "region": "EU",
+      "country": "Germany",
+      "city": "Stuttgart",
+      "period": "RAD+2026-09-18",
+      "file": "events/br-1227196.json",
+      "source": "boundrift",
+      "url": "https://boundrift.com/events/1227196"
+    },
+    {
       "tid": "br-1231374",
       "name": "Nation Clash Saturday 9:00am - Riftbound Regional Championship: Europe",
       "date": 1794038400,
@@ -165,6 +197,22 @@
       "file": "events/br-1227032.json",
       "source": "boundrift",
       "url": "https://boundrift.com/events/1227032"
+    },
+    {
+      "tid": "br-1227188",
+      "name": "Radiance Standard Challenge Friday 10:00am - Riftbound Regional Championship: Europe",
+      "date": 1793955600,
+      "players": 1792,
+      "matches": 4654,
+      "swissRounds": 6,
+      "topCut": 0,
+      "region": "EU",
+      "country": "Germany",
+      "city": "Stuttgart",
+      "period": "RAD+2026-09-18",
+      "file": "events/br-1227188.json",
+      "source": "boundrift",
+      "url": "https://boundrift.com/events/1227188"
     },
     {
       "tid": "convergence-4",

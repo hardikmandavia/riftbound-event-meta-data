@@ -11,6 +11,18 @@
     "lat": 48.69369,
     "lng": 9.192669
   },
+  "br-1227188": {
+    "city": "Stuttgart",
+    "country": "Germany",
+    "lat": 48.69369,
+    "lng": 9.192669
+  },
+  "br-1227196": {
+    "city": "Stuttgart",
+    "country": "Germany",
+    "lat": 48.69369,
+    "lng": 9.192669
+  },
   "br-1231374": {
     "city": "Stuttgart",
     "country": "Germany",
@@ -22,6 +34,12 @@
     "country": "Croatia",
     "lat": 45.56017,
     "lng": 18.67713
+  },
+  "br-2120092382": {
+    "city": null,
+    "country": "Singapore 574386",
+    "lat": 1.3534263,
+    "lng": 103.83347
   },
   "br-2120093514": {
     "city": null,
