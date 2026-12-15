@@ -118,7 +118,8 @@ test('reads a UVS event: Swiss over two days, then a ranked single-elimination c
 
 test('takes the same qualifying rules as TopDeck events', () => {
   assert.equal(rejectData(data()), null);
-  assert.equal(rejectData(data(100)), '100 players');
+  assert.equal(rejectData(data(50)), null);
+  assert.equal(rejectData(data(49)), '49 players');
   assert.equal(rejectData(data(120, { provisional: true })), 'standings are provisional');
 
   const bo1 = data();

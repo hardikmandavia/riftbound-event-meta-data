@@ -9,7 +9,7 @@ import type { TopDeckEvent, TopDeckStanding } from './topdeck.ts';
 
 export const SCHEMA = 1;
 
-export const MIN_PLAYERS = 101;
+export const MIN_PLAYERS = 50;
 
 /** Fewest Swiss rounds an event may have. A top cut is not required. */
 export const MIN_SWISS_ROUNDS = 5;
