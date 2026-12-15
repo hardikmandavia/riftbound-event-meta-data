@@ -18,7 +18,7 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 11
+      "events": 9
     }
   ],
   "events": [
@@ -117,38 +117,6 @@
       "file": "events/br-2120092382.json",
       "source": "boundrift",
       "url": "https://events.playriftbound.com/en-US/events/117666424171593709"
-    },
-    {
-      "tid": "br-2120093514",
-      "name": "Taiwan Regional Qualifier - Main Event",
-      "date": 1796436000,
-      "players": 436,
-      "matches": 1466,
-      "swissRounds": 10,
-      "topCut": 8,
-      "region": "Other",
-      "country": "Hong Kong",
-      "city": null,
-      "period": "RAD+2026-11-23",
-      "file": "events/br-2120093514.json",
-      "source": "boundrift",
-      "url": "https://events.playriftbound.com/en-US/events/117638360769806834"
-    },
-    {
-      "tid": "br-2120094217",
-      "name": "오리진 코리아 메이저 메인 이벤트",
-      "date": 1796427000,
-      "players": 518,
-      "matches": 1719,
-      "swissRounds": 11,
-      "topCut": 8,
-      "region": "Other",
-      "country": "대한민국 서울특별시 서초구 강남대로 27 aT센터",
-      "city": null,
-      "period": "RAD+2026-11-23",
-      "file": "events/br-2120094217.json",
-      "source": "boundrift",
-      "url": "https://events.playriftbound.com/en-US/events/117674743511819787"
     },
     {
       "tid": "budapest-showdown-lunar-revel-challenge-standard",

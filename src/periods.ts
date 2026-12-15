@@ -10,6 +10,10 @@
  *   goes by the wave's effective date.
  * - Events whose decklists carry no set codes (TopDeck's late-2025 events) fall back to the
  *   newest set released by their date.
+ * - Unless their Legends say otherwise: a date-placed event with almost no players on Legends
+ *   of its format's two newest sets is on an older format (a Spiritforged Regional Qualifier
+ *   in Taiwan, an Origins-only Major in Korea, both in Radiance's months). It takes the newest
+ *   set that a real share of its players' Legends come from.
  *
  * Pure: no I/O.
  */
@@ -20,6 +24,23 @@ export const SET_SHARE = 0.2;
 
 /** Fewer decklists than this and the event's cards prove nothing; it is placed by date. */
 export const MIN_DECKLISTS = 30;
+
+/**
+ * A date-placed event with fewer than this share of its players on Legends of its format's
+ * two newest sets is on an older format. Real events of a format are far above it: across the
+ * 2026 Radiance periods every one had 21% or more on Vendetta or Radiance Legends, and the two
+ * off-format events had none.
+ */
+export const OFF_FORMAT_SHARE = 0.05;
+
+/** An event placed by its Legends takes the newest set at least this share of its players' Legends come from. */
+export const LEGEND_SET_SHARE = 0.05;
+
+/** Fewer players with a known Legend than this and the Legends prove nothing. */
+export const MIN_LEGEND_PLAYERS = 30;
+
+/** `sets[code]`: the Legends first printed in that main set, as in config/legends.json. */
+export type LegendsConfig = { sets: Record<string, string[]> };
 
 export type SetConfig = { code: string; name: string; released: string };
 export type SetsConfig = { sets: SetConfig[]; supplemental: string[] };
@@ -47,7 +68,13 @@ export type Period = {
 
 export type Placement = { tid: string; period: string; reason: string; warnings: string[] };
 
-type EventInput = { tid: string; date: number; summary: CardSummary };
+type EventInput = {
+  tid: string;
+  date: number;
+  summary: CardSummary;
+  /** Players per Legend name. Only date-placed events use it. */
+  legends?: Record<string, number>;
+};
 
 export function normaliseName(name: string): string {
   return name
@@ -63,6 +90,7 @@ export function placeEvents(
   sets: SetsConfig,
   bans: BansConfig,
   overrides: Record<string, string> = {},
+  legendSets: LegendsConfig = { sets: {} },
 ): { placements: Placement[]; periods: Period[]; warnings: string[] } {
   const order = sets.sets.map((s) => s.code);
   const supplemental = new Set(sets.supplemental);
@@ -70,6 +98,41 @@ export function placeEvents(
   const warnings: string[] = [];
 
   const rank = (code: string) => (order.includes(code) ? order.indexOf(code) : order.length + provisional.indexOf(code));
+
+  const setOfLegend = new Map<string, string>();
+  for (const [code, names] of Object.entries(legendSets.sets)) {
+    for (const name of names) setOfLegend.set(normaliseName(name), code);
+  }
+  /**
+   * For a date-placed event: the older set its Legends show it was really played in, with
+   * why, or null when they agree with the date (or say too little). A Legend this config
+   * does not know counts as new, so a list that is behind can never move an event back.
+   */
+  const olderFormat = (dateSet: string, legends: Record<string, number> | undefined): { set: string; how: string } | null => {
+    const s = order.indexOf(dateSet);
+    if (!legends || s < 1) return null;
+    const recent = new Set([order[s], order[s - 1]]);
+    let total = 0;
+    let onRecent = 0;
+    const perSet = new Map<string, number>();
+    for (const [name, n] of Object.entries(legends)) {
+      const code = setOfLegend.get(normaliseName(name));
+      total += n;
+      if (!code || recent.has(code)) onRecent += n;
+      if (code) perSet.set(code, (perSet.get(code) ?? 0) + n);
+    }
+    if (total < MIN_LEGEND_PLAYERS || onRecent / total >= OFF_FORMAT_SHARE) return null;
+    const set = [...perSet]
+      .filter(([, n]) => n / total >= LEGEND_SET_SHARE)
+      .map(([code]) => code)
+      .sort((a, b) => rank(b) - rank(a))[0];
+    if (!set) return null;
+    const pct = Math.round((100 * onRecent) / total);
+    return {
+      set,
+      how: `placed by its Legends: ${pct}% of ${total} players on ${order[s - 1]} or ${order[s]} Legends, so not ${dateSet}; newest set of its Legends is ${set}`,
+    };
+  };
 
   // Pass 1: each event's set.
   const located = events.map((e) => {
@@ -89,6 +152,8 @@ export function placeEvents(
     }
     if (!set) {
       set = releasedBy(sets.sets, e.date);
+      const older = olderFormat(set, e.legends);
+      if (older) return { e, set: older.set, how: older.how, cards: new Set<string>(), readable: false, byLegends: true };
       how = decklists === 0
         ? 'placed by date: no decklists'
         : !coded
@@ -97,7 +162,7 @@ export function placeEvents(
             ? `placed by date: only ${decklists} decklists`
             : `placed by date: no main set in ${SET_SHARE * 100}% of decklists`;
     }
-    return { e, set, how, cards: new Set(Object.keys(e.summary.cards).map(normaliseName)), readable: decklists >= MIN_DECKLISTS };
+    return { e, set, how, cards: new Set(Object.keys(e.summary.cards).map(normaliseName)), readable: decklists >= MIN_DECKLISTS, byLegends: false };
   });
 
   // A wave can only be told apart by its cards' absence once those cards were in the format:
@@ -110,16 +175,22 @@ export function placeEvents(
   });
 
   // Pass 2: ban waves.
-  const raw = located.map(({ e, set, how, cards, readable }) => {
+  const raw = located.map(({ e, set, how, cards, readable, byLegends }) => {
     const notes: string[] = [];
     let wavesPassed = 0;
     let waveHow = '';
+    // An event on an older set than its date's takes only that set's own ban waves: the ones
+    // in force before the next set came out, as on the last day it was the format.
+    const next = sets.sets[order.indexOf(set) + 1];
+    const date = byLegends && next ? Math.min(e.date, Date.parse(next.released) / 1000 - 1) : e.date;
     for (const [i, wave] of bans.waves.entries()) {
       const effective = Date.parse(wave.effective) / 1000;
       const introduced = introducedAt[i];
       if (!readable || introduced === null) {
-        if (e.date < effective) {
-          const why = readable ? 'its cards appear in no decklist' : e.summary.decklists === 0 ? 'no decklists' : 'too few decklists';
+        if (date < effective) {
+          const why = byLegends
+            ? `in force when ${set} was the format`
+            : readable ? 'its cards appear in no decklist' : e.summary.decklists === 0 ? 'no decklists' : 'too few decklists';
           waveHow = `before the ${wave.effective} bans by date (${why})`;
           break;
         }
@@ -138,7 +209,7 @@ export function placeEvents(
     if (!waveHow) waveHow = wavesPassed > 0 ? `past every ban up to ${bans.waves[wavesPassed - 1].effective}` : 'before the first ban list';
 
     const day = 86400;
-    for (const [i, wave] of bans.waves.entries()) {
+    for (const [i, wave] of byLegends ? [] : bans.waves.entries()) {
       const effective = Date.parse(wave.effective) / 1000;
       if (i < wavesPassed && e.date < effective - 30 * day) notes.push(`placed after the ${wave.effective} bans but held over 30 days before them`);
       if (i >= wavesPassed && e.date > effective + 14 * day) notes.push(`placed before the ${wave.effective} bans but held over 14 days after them`);

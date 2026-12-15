@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCardSummary, buildEventFile, rejectReason, SCHEMA, MIN_PLAYERS, type CardSummary, type EventFile, type Rejection } from './event.ts';
-import { liveFormats, placeEvents, suspectedBans, type BansConfig, type SetsConfig } from './periods.ts';
+import { liveFormats, placeEvents, suspectedBans, type BansConfig, type LegendsConfig, type SetsConfig } from './periods.ts';
 import { regionOf, type RegionsConfig } from './regions.ts';
 import { eventInfo, searchEvents, sleep, type TopDeckLocation } from './topdeck.ts';
 import { eventDetail, fetchEventData, listEvents } from './boundrift.ts';
@@ -38,6 +38,7 @@ function config() {
   return {
     sets: readJson<SetsConfig>(path.join(ROOT, 'config', 'sets.json')),
     bans: readJson<BansConfig>(path.join(ROOT, 'config', 'bans.json')),
+    legends: readJson<LegendsConfig>(path.join(ROOT, 'config', 'legends.json'), { sets: {} }),
   };
 }
 
@@ -181,8 +182,18 @@ function remember(remembered: Record<string, string>, tid: string, reason: strin
   if (status === 'EVENT_FINISHED' && reason !== 'standings are provisional') remembered[tid] = reason;
 }
 
+/** Players per Legend name, for placing an event with no decklists by its Legends. */
+function legendCounts(e: EventFile): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const player of e.players) {
+    const name = e.legends[player[0]];
+    if (name) counts[name] = (counts[name] ?? 0) + 1;
+  }
+  return counts;
+}
+
 function rebuildIndex(overrides: Overrides, rejected: Rejection[] | null): void {
-  const { sets, bans } = config();
+  const { sets, bans, legends } = config();
   const regions = readJson<RegionsConfig>(path.join(ROOT, 'config', 'regions.json'));
   const locations = readJson<Record<string, TopDeckLocation | null>>(path.join(DATA, 'locations.json'), {});
 
@@ -195,9 +206,10 @@ function rebuildIndex(overrides: Overrides, rejected: Rejection[] | null): void 
     tid: e.tid,
     date: e.date,
     summary: readJson<CardSummary>(path.join(DATA, 'cards', `${e.tid}.json`)),
+    legends: legendCounts(e),
   }));
 
-  const { placements, periods, warnings } = placeEvents(inputs, sets, bans, overrides.period);
+  const { placements, periods, warnings } = placeEvents(inputs, sets, bans, overrides.period, legends);
   const byTid = new Map(placements.map((p) => [p.tid, p]));
 
   // Formats before the previous one are history: their events are deleted, not published.
@@ -209,7 +221,21 @@ function rebuildIndex(overrides: Overrides, rejected: Rejection[] | null): void 
     fs.rmSync(path.join(DATA, 'cards', `${e.tid}.json`), { force: true });
     delete locations[e.tid];
   }
+  // A BoundRift event dropped this way would be downloaded again by the next run: remember
+  // it as rejected, as fetchBoundRift does for events that fail the rules.
+  const rejectedFile = path.join(DATA, 'boundrift-rejected.json');
+  const remembered = readJson<Record<string, string>>(rejectedFile, {});
+  let rememberedMore = false;
+  for (const e of dropped) {
+    if (e.source !== 'boundrift' || e.tid in remembered) continue;
+    remembered[e.tid] = `plays an older format (${byTid.get(e.tid)!.period})`;
+    rememberedMore = true;
+  }
+  if (rememberedMore) {
+    writePrettyJson(rejectedFile, Object.fromEntries(Object.entries(remembered).sort(([a], [b]) => a.localeCompare(b))));
+  }
   if (dropped.length) {
+    for (const e of dropped) console.log(`Dropped ${e.tid} ${e.name}: ${byTid.get(e.tid)!.reason}`);
     writePrettyJson(path.join(DATA, 'locations.json'), locations);
     console.log(`Dropped ${dropped.length} events from formats before ${live.previous ?? live.current}`);
   }

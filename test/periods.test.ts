@@ -102,6 +102,67 @@ test('events without set codes or decklists fall back to their date', () => {
   assert.equal(placements[1].period, 'BBB+w2');
 });
 
+const threeSets: SetsConfig = {
+  sets: [
+    { code: 'AAA', name: 'Alpha', released: '2026-01-01' },
+    { code: 'BBB', name: 'Beta', released: '2026-04-01' },
+    { code: 'CCC', name: 'Gamma', released: '2026-07-01' },
+  ],
+  supplemental: [],
+};
+const legendSets = { sets: { AAA: ['Old, One', 'Old, Two'], BBB: ['Mid, One'], CCC: ['New, One'] } };
+
+function noDecks(tid: string, date: string, legends: Record<string, number>) {
+  return { ...event(tid, date, {}, {}, 0), legends };
+}
+
+test('a date-placed event whose Legends are all older is placed by its Legends', () => {
+  const { placements } = placeEvents(
+    [
+      // In Gamma's months, but nobody on a Beta or Gamma Legend: an Alpha-only event.
+      noDecks('alpha-only', '2026-08-01', { 'Old, One': 300, 'Old, Two': 200 }),
+      // One format back is not told apart: Beta Legends are still in Gamma's field.
+      noDecks('beta', '2026-08-01', { 'Old, One': 100, 'Mid, One': 100 }),
+    ],
+    threeSets,
+    bans,
+    {},
+    legendSets,
+  );
+  assert.equal(placements[0].period, 'AAA+w1');
+  assert.match(placements[0].reason, /placed by its Legends: 0% of 500 players on BBB or CCC Legends/);
+  // Alpha's own ban wave applies, and not Beta's, which came after Beta's release.
+  assert.match(placements[0].reason, /before the 2026-05-01 bans/);
+  assert.equal(placements[1].period, 'CCC+w2');
+});
+
+test('an event with a real share of new Legends stays where its date puts it', () => {
+  const { placements } = placeEvents(
+    [noDecks('normal', '2026-08-01', { 'Old, One': 80, 'Mid, One': 10, 'New, One': 10 })],
+    threeSets,
+    bans,
+    {},
+    legendSets,
+  );
+  assert.equal(placements[0].period, 'CCC+w2');
+  assert.match(placements[0].reason, /no decklists/);
+});
+
+test('Legends the config does not know count as new, and small events are left to their date', () => {
+  const { placements } = placeEvents(
+    [
+      noDecks('unknown', '2026-08-01', { 'Old, One': 90, 'Brand, New': 10 }),
+      noDecks('small', '2026-08-01', { 'Old, One': 20 }),
+    ],
+    threeSets,
+    bans,
+    {},
+    legendSets,
+  );
+  assert.equal(placements[0].period, 'CCC+w2');
+  assert.equal(placements[1].period, 'CCC+w2');
+});
+
 test('an unknown set code opens a provisional period and is reported', () => {
   const { placements, periods, warnings } = placeEvents([event('e', '2026-09-01', { AAA: 100, BBB: 100, CCC: 90 }, {})], sets, bans);
   assert.equal(placements[0].period, 'CCC+w2');

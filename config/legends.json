@@ -1,0 +1,73 @@
+{
+  "_doc": "Which main set each Legend was first printed in, by the name event files use ('Champion, Epithet'). Events with no decklists (every BoundRift event) are placed by date, which is wrong for an event run on an older format: a Taiwan Regional Qualifier on Spiritforged, an Origins-only Korean Major. Such an event shows it in its Legends: a date-placed event with fewer than 5% of its players on Legends of its format's two newest sets is placed by its Legends instead (see periods.ts). Add each new set's Legends here when it comes out; a Legend missing from this list counts as new, so a gap can never push an event back a format.",
+  "sets": {
+    "OGN": [
+      "Ahri, Nine-Tailed Fox",
+      "Annie, Dark Child",
+      "Darius, Hand of Noxus",
+      "Garen, Might of Demacia",
+      "Jinx, Loose Cannon",
+      "Kai'Sa, Daughter of the Void",
+      "Lee Sin, Blind Monk",
+      "Leona, Radiant Dawn",
+      "Lux, Lady of Luminosity",
+      "Master Yi, Wuju Bladesman",
+      "Miss Fortune, Bounty Hunter",
+      "Sett, The Boss",
+      "Teemo, Swift Scout",
+      "Viktor, Herald of the Arcane",
+      "Volibear, Relentless Storm",
+      "Yasuo, Unforgiven"
+    ],
+    "SFD": [
+      "Azir, Emperor of the Sands",
+      "Draven, Glorious Executioner",
+      "Ezreal, Prodigal Explorer",
+      "Fiora, Grand Duelist",
+      "Irelia, Blade Dancer",
+      "Jax, Grandmaster at Arms",
+      "Lucian, Purifier",
+      "Ornn, Fire Below the Mountain",
+      "Rek'Sai, Void Burrower",
+      "Renata Glasc, Chem-Baroness",
+      "Rumble, Mechanized Menace",
+      "Sivir, Battle Mistress"
+    ],
+    "UNL": [
+      "Diana, Scorn of the Moon",
+      "Ivern, Green Father",
+      "Jhin, Virtuoso",
+      "Kha'Zix, Voidreaver",
+      "LeBlanc, Deceiver",
+      "Lillia, Bashful Bloom",
+      "Master Yi, Wuju Master",
+      "Poppy, Keeper of the Hammer",
+      "Pyke, Bloodharbor Ripper",
+      "Rengar, Pridestalker",
+      "Vex, Gloomist",
+      "Vi, Piltover Enforcer"
+    ],
+    "VEN": [
+      "Akali, Rogue Assassin",
+      "Ambessa, Matriarch of War",
+      "Jayce, Defender of Tomorrow",
+      "Kennen, Heart of the Tempest",
+      "Mel, Soul's Reflection",
+      "Nasus, Curator of the Sands",
+      "Renekton, Butcher of the Sands",
+      "Shen, Eye of Twilight",
+      "Zed, Master of Shadows"
+    ],
+    "RAD": [
+      "Ekko, Boy Who Shattered Time",
+      "Evelynn, Agony's Embrace",
+      "Jarvan IV, Exemplar of Demacia",
+      "K'Sante, Pride of Nazumah",
+      "Mordekaiser, Iron Revenant",
+      "Orianna, Lady of Clockwork",
+      "Riven, The Exile",
+      "Seraphine, Starry-Eyed Songstress",
+      "Ziggs, Hexplosives Expert"
+    ]
+  }
+}
