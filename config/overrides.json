@@ -1,0 +1,6 @@
+{
+  "_doc": "Manual corrections, keyed by TopDeck tournament ID (the TID in its URL). 'period' pins an event to a period ID from data/index.json; 'region' pins its region; 'exclude' drops it from the published data.",
+  "period": {},
+  "region": {},
+  "exclude": []
+}

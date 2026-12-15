@@ -1,0 +1,11 @@
+{
+  "_doc": "Main sets in release order. Each new set starts a format period. Supplemental products never start one. A set code seen in decks but missing here opens a provisional period and is flagged in REPORT.md: add it here to name it. 'released' is used only for events whose decklists carry no set codes (TopDeck's late-2025 events).",
+  "sets": [
+    { "code": "OGN", "name": "Origins", "released": "2025-10-31" },
+    { "code": "SFD", "name": "Spiritforged", "released": "2026-02-13" },
+    { "code": "UNL", "name": "Unleashed", "released": "2026-05-08" },
+    { "code": "VEN", "name": "Vendetta", "released": "2026-07-31" },
+    { "code": "RAD", "name": "Radiance", "released": "2026-10-31" }
+  ],
+  "supplemental": ["OGS", "PR", "JDG", "OPP"]
+}

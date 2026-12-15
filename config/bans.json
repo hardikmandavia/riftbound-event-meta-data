@@ -1,0 +1,38 @@
+{
+  "_doc": "Standard Constructed ban waves, oldest first. An event is placed after a wave when none of its decklists contains a card the wave banned (and it is after every earlier wave). 'effective' is shown to users and used only to flag events that look out of place. 'unbanned' is informational. 'neverPlayed' lists banned cards no event ever used (banned before release), so their absence is not reported as a likely typo. Names are matched ignoring case, apostrophe style and a leading 'The'.",
+  "waves": [
+    {
+      "id": "2026-03-31",
+      "name": "March 2026 bans",
+      "effective": "2026-03-31",
+      "source": "https://playriftbound.com/en-us/news/announcements/announcing-riftbounds-first-bans/",
+      "banned": ["Called Shot", "Draven, Vanquisher", "Fight or Flight", "Scrapheap", "Dreaming Tree", "Obelisk of Power", "Reaver's Row"],
+      "unbanned": []
+    },
+    {
+      "id": "2026-07-24",
+      "name": "July 2026 bans",
+      "effective": "2026-07-24",
+      "source": "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates/",
+      "banned": ["Stealthy Pursuer", "The Arena's Greatest", "Aspirant's Climb"],
+      "neverPlayed": ["Stealthy Pursuer"],
+      "unbanned": []
+    },
+    {
+      "id": "2026-09-18",
+      "name": "September 2026 bans",
+      "effective": "2026-09-18",
+      "source": "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026/",
+      "banned": ["Ekko, Recurrent", "Stacked Deck"],
+      "unbanned": []
+    },
+    {
+      "id": "2026-11-23",
+      "name": "November 2026 bans",
+      "effective": "2026-11-23",
+      "source": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/",
+      "banned": ["Riven, Broken Blade", "Zhonya's Hourglass", "Stellacorn Herder", "Nocturne, Horrifying", "Rhasa the Sunderer", "Brynhir Thundersong", "Dazzling Aurora", "Baited Hook", "Emperor's Dais", "Star Spring"],
+      "unbanned": []
+    }
+  ]
+}

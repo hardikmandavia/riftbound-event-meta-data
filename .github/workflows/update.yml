@@ -1,0 +1,58 @@
+name: Update event data
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'recent: last 45 days. full: every event since release. reassign: no fetching, re-place events after a config change.'
+        type: choice
+        options: [recent, full, reassign]
+        default: recent
+  push:
+    branches: [main]
+    paths: ['config/**', 'src/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-event-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm test
+
+      - name: Update data
+        env:
+          TOPDECK_GG_API: ${{ secrets.TOPDECK_GG_API }}
+          # A config or code change re-places what is already published; it fetches nothing.
+          MODE: ${{ github.event_name == 'push' && 'reassign' || inputs.mode || 'recent' }}
+        run: |
+          case "$MODE" in
+            full) npm run update -- --full ;;
+            reassign) npm run update -- --reassign ;;
+            *) npm run update ;;
+          esac
+
+      - name: Commit changes
+        run: |
+          git add data REPORT.md
+          if git diff --cached --quiet; then
+            echo "No new data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update event data"
+          git push

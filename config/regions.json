@@ -1,0 +1,13 @@
+{
+  "_doc": "How an event's location becomes a region. Country names are TopDeck's. When TopDeck gives coordinates but no country, the boxes decide ([minLat, maxLat, minLng, maxLng]). An event with neither is Online. Anything else is Other.",
+  "countries": {
+    "NA": ["United States", "Canada", "Mexico", "USA"],
+    "EU": ["Albania", "Austria", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"],
+    "CN": ["China"]
+  },
+  "boxes": {
+    "NA": [14, 72, -170, -50],
+    "EU": [34, 72, -25, 45],
+    "CN": [18, 54, 73, 135]
+  }
+}
