@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { CardSummary } from '../src/event.ts';
-import { normaliseName, placeEvents, suspectedBans, type BansConfig, type SetsConfig } from '../src/periods.ts';
+import { liveFormats, normaliseName, placeEvents, suspectedBans, type BansConfig, type Period, type SetsConfig } from '../src/periods.ts';
 
 const sets: SetsConfig = {
   sets: [
@@ -135,4 +135,33 @@ test('a widely played card that vanishes is suspected of being banned', () => {
     event('d', '2026-01-22', { AAA: 100 }, {}),
   ];
   assert.deepEqual(suspectedBans(events, bans), ['Popular']);
+});
+
+test('keeps the current format, the one before it, and anything newer', () => {
+  const period = (set: string, wave: string | null): Period => ({ id: wave ? `${set}+${wave}` : set, set, setName: set, provisional: false, wave, label: set });
+
+  // Between the second wave and nothing newer: Beta under w2 now, Beta under w1 before it.
+  const may = liveFormats(sets, bans, day('2026-06-01'));
+  assert.equal(may.current, 'BBB+w2');
+  assert.equal(may.previous, 'BBB+w1');
+  assert.equal(may.previousStart, day('2026-04-01'));
+  assert.ok(may.keeps(period('BBB', 'w2')));
+  assert.ok(may.keeps(period('BBB', 'w1')));
+  assert.ok(!may.keeps(period('AAA', 'w1')), 'two formats back is history');
+  assert.ok(!may.keeps(period('AAA', null)));
+  assert.ok(may.keeps(period('CCC', 'w2')), 'an unreleased set played early is kept');
+
+  // Just after Beta's release: Beta is current, Alpha under w1 is previous, and events already
+  // playing w2 ahead of its date are kept as the next format.
+  const april = liveFormats(sets, bans, day('2026-04-10'));
+  assert.equal(april.current, 'BBB+w1');
+  assert.equal(april.previous, 'AAA+w1');
+  assert.ok(april.keeps(period('AAA', 'w1')));
+  assert.ok(april.keeps(period('BBB', 'w2')));
+  assert.ok(!april.keeps(period('AAA', null)));
+
+  // Before anything changed there is no previous format.
+  const first = liveFormats(sets, bans, day('2026-01-10'));
+  assert.equal(first.current, 'AAA');
+  assert.equal(first.previous, null);
 });

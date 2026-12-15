@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'recent: last 45 days. full: every event since release. reassign: no fetching, re-place events after a config change.'
+        description: 'recent: last 45 days. full: every event of the formats still kept (current, previous, and anything newer). reassign: no fetching, re-place events after a config change.'
         type: choice
         options: [recent, full, reassign]
         default: recent

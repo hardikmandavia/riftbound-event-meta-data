@@ -89,11 +89,13 @@ export function placeEvents(
     }
     if (!set) {
       set = releasedBy(sets.sets, e.date);
-      how = !coded
-        ? 'placed by date: decklists carry no set codes'
-        : decklists < MIN_DECKLISTS
-          ? `placed by date: only ${decklists} decklists`
-          : `placed by date: no main set in ${SET_SHARE * 100}% of decklists`;
+      how = decklists === 0
+        ? 'placed by date: no decklists'
+        : !coded
+          ? 'placed by date: decklists carry no set codes'
+          : decklists < MIN_DECKLISTS
+            ? `placed by date: only ${decklists} decklists`
+            : `placed by date: no main set in ${SET_SHARE * 100}% of decklists`;
     }
     return { e, set, how, cards: new Set(Object.keys(e.summary.cards).map(normaliseName)), readable: decklists >= MIN_DECKLISTS };
   });
@@ -117,7 +119,8 @@ export function placeEvents(
       const introduced = introducedAt[i];
       if (!readable || introduced === null) {
         if (e.date < effective) {
-          waveHow = `before the ${wave.effective} bans by date (${readable ? 'its cards appear in no decklist' : 'too few decklists'})`;
+          const why = readable ? 'its cards appear in no decklist' : e.summary.decklists === 0 ? 'no decklists' : 'too few decklists';
+          waveHow = `before the ${wave.effective} bans by date (${why})`;
           break;
         }
       } else if (rank(set) < introduced) {
@@ -180,8 +183,12 @@ export function placeEvents(
     return { tid: r.e.tid, period: periodId(r.set, r.wavesPassed), reason: r.reason, warnings: r.notes };
   });
 
-  // A banned card nobody ever stopped playing is probably misspelt in bans.json.
+  // A banned card no decklist ever held is probably misspelt in bans.json — unless the wave
+  // took effect before every event kept, when its cards were gone before any of them.
+  const readableDates = raw.filter((r) => r.e.summary.decklists >= MIN_DECKLISTS).map((r) => r.e.date);
+  const earliest = readableDates.length ? Math.min(...readableDates) : Infinity;
   for (const wave of bans.waves) {
+    if (Date.parse(wave.effective) / 1000 <= earliest) continue;
     const neverPlayed = new Set((wave.neverPlayed ?? []).map(normaliseName));
     for (const card of wave.banned) {
       const key = normaliseName(card);
@@ -229,4 +236,56 @@ export function suspectedBans(
     .filter(([name, p]) => p >= share && !listed.has(normaliseName(name)) && tail.every((e) => !e.summary.cards[name]))
     .map(([name]) => name)
     .sort();
+}
+
+/** The format in force on a date: the newest set released by then, and how many ban waves had taken effect. */
+function formatAt(sets: SetsConfig, bans: BansConfig, date: number): { set: string; waves: number } {
+  return {
+    set: releasedBy(sets.sets, date),
+    waves: bans.waves.filter((w) => Date.parse(w.effective) / 1000 <= date).length,
+  };
+}
+
+/** When the format in force on `date` began: its set's release or its latest wave, whichever came later. */
+function formatStart(sets: SetsConfig, bans: BansConfig, date: number): number {
+  const boundaries = [...sets.sets.map((s) => s.released), ...bans.waves.map((w) => w.effective)]
+    .map((d) => Date.parse(d) / 1000)
+    .filter((t) => t <= date);
+  return boundaries.length ? Math.max(...boundaries) : Date.parse(sets.sets[0].released) / 1000;
+}
+
+export type LiveFormats = {
+  /** Period IDs of the format in force now and the one before it. */
+  current: string;
+  previous: string | null;
+  /** When the previous format began (the current one's start if there is none): fetching starts here, less a margin. */
+  previousStart: number;
+  /** Whether a period is worth keeping: the current or previous format, or one after them. */
+  keeps: (period: Period) => boolean;
+};
+
+/**
+ * Only the two latest formats matter, and whatever comes next: an upcoming set its cards
+ * reveal early in decklists, or a ban list events adopt before it takes effect. Every
+ * format before the previous one is history and is not kept.
+ */
+export function liveFormats(sets: SetsConfig, bans: BansConfig, now: number): LiveFormats {
+  const order = sets.sets.map((s) => s.code);
+  const id = (f: { set: string; waves: number }) => (f.waves === 0 ? f.set : `${f.set}+${bans.waves[f.waves - 1].id}`);
+  const current = formatAt(sets, bans, now);
+  const currentStart = formatStart(sets, bans, now);
+  const hasPrevious = currentStart > Date.parse(sets.sets[0].released) / 1000;
+  const previous = hasPrevious ? formatAt(sets, bans, currentStart - 1) : null;
+  const previousStart = hasPrevious ? formatStart(sets, bans, currentStart - 1) : currentStart;
+  const floor = previous ?? current;
+
+  // A provisional set is newer than every known one.
+  const setRank = (code: string) => (order.includes(code) ? order.indexOf(code) : order.length);
+  const waveCount = (wave: string | null) => (wave === null ? 0 : bans.waves.findIndex((w) => w.id === wave) + 1);
+  const keeps = (p: Period) => {
+    const rank = setRank(p.set);
+    const floorRank = setRank(floor.set);
+    return rank > floorRank || (rank === floorRank && waveCount(p.wave) >= floor.waves);
+  };
+  return { current: id(current), previous: previous ? id(previous) : null, previousStart, keeps };
 }

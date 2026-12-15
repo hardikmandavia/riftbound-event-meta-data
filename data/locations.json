@@ -1,51 +1,57 @@
 {
-  "25000-atlanta-invitational-qualifier-4": {
-    "name": "Charlies Collectible Show 6009 Memorial Drive Unit 14 Stone Mountain Ga 30083",
-    "city": "Stone Mountain",
-    "state": "Georgia",
-    "country": null,
-    "lat": 33.8021672,
-    "lng": -84.19113899999999
+  "br-1222298": {
+    "city": "Carlton",
+    "country": "Australia",
+    "lat": -37.805565,
+    "lng": 144.96338
   },
-  "25000-atlanta-invitational-qualifier-6": {
-    "name": "6009 Memorial Dr unit 14, Stone Mountain, GA 30083, USA",
-    "city": "Stone Mountain",
-    "state": "Georgia",
-    "country": null,
-    "lat": 33.8021672,
-    "lng": -84.19113899999999
+  "br-1227032": {
+    "city": "Stuttgart",
+    "country": "Germany",
+    "lat": 48.69369,
+    "lng": 9.192669
   },
-  "25000-houston-invitational-qualifier-1": {
-    "name": "9700 Bissonnet St unit 1500, Houston, TX 77036, USA",
-    "city": "Houston",
-    "state": "Texas",
-    "country": null,
-    "lat": 29.6769738,
-    "lng": -95.5452137
+  "br-1231374": {
+    "city": "Stuttgart",
+    "country": "Germany",
+    "lat": 48.69369,
+    "lng": 9.192669
   },
-  "25000-houston-invitational-qualifier-2": {
-    "name": "9700 Bissonnet Street, Houston, TX, USA",
-    "city": "Houston",
-    "state": "Texas",
-    "country": "United States",
-    "lat": 29.677326,
-    "lng": -95.54523
+  "br-2120034534": {
+    "city": "Osijek",
+    "country": "Croatia",
+    "lat": 45.56017,
+    "lng": 18.67713
   },
-  "25000-houston-invitational-qualifier-3": {
-    "name": "6009 Memorial Dr unit 14, Stone Mountain, GA 30083, USA",
-    "city": "Stone Mountain",
-    "state": "Georgia",
-    "country": null,
-    "lat": 33.8021672,
-    "lng": -84.19113899999999
+  "br-2120093514": {
+    "city": null,
+    "country": "Hong Kong",
+    "lat": 22.319304,
+    "lng": 114.16936
   },
-  "25000-houston-invitational-qualifier-5": {
-    "name": "9700 Bissonnet Street, Houston, TX, USA",
-    "city": "Houston",
-    "state": "Texas",
-    "country": null,
-    "lat": 29.6769738,
-    "lng": -95.5452137
+  "br-2120094217": {
+    "city": null,
+    "country": "대한민국 서울특별시 서초구 강남대로 27 aT센터",
+    "lat": 37.46835,
+    "lng": 127.039024
+  },
+  "br-2120125006": {
+    "city": "Las Vegas",
+    "country": "USA",
+    "lat": 36.133007,
+    "lng": -115.15346
+  },
+  "br-915908": {
+    "city": "Orlando",
+    "country": "USA",
+    "lat": 28.4286,
+    "lng": -81.46879
+  },
+  "br-915913": {
+    "city": "Orlando",
+    "country": "USA",
+    "lat": 28.4286,
+    "lng": -81.46879
   },
   "budapest-showdown-main-event": {
     "name": "World Mall, Budapest, Szentmihályi út 167-169, 1152 Magyarország",
@@ -54,22 +60,6 @@
     "country": "Hungary",
     "lat": 47.549118,
     "lng": 19.147796
-  },
-  "ccs-riftbound-10000-tournament": {
-    "name": "6009 Memorial Dr, Stone Mountain, GA 30083, USA",
-    "city": "Stone Mountain",
-    "state": "Georgia",
-    "country": null,
-    "lat": 33.8021672,
-    "lng": -84.19113899999999
-  },
-  "convergence-3": {
-    "name": "https://discord.gg/2WpCcy7PFU",
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
   },
   "convergence-4": {
     "name": "https://discord.gg/2WpCcy7PFU",
@@ -95,54 +85,6 @@
     "lat": 38.5778,
     "lng": -121.48919
   },
-  "novariftbounds-vendetta-online-showdown": {
-    "name": "https://discord.gg/6qj55AaxVe",
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
-  },
-  "pittsburgh-2026-riftbound-10k-25000": {
-    "name": "David L. Lawrence Convention Center, 1000 Fort Duquesne Blvd, Pittsburgh, PA 15222",
-    "city": "Pittsburgh",
-    "state": "Pennsylvania",
-    "country": "United States",
-    "lat": 40.445547,
-    "lng": -79.996284
-  },
-  "pro-play-summit-pittsburgh-tournament-1": {
-    "name": "209 Mall Plaza Blvd, Monroeville, PA 15146, USA",
-    "city": "Monroeville",
-    "state": "Pennsylvania",
-    "country": null,
-    "lat": 40.432494,
-    "lng": -79.791445
-  },
-  "riftatlas-convergence-1": {
-    "name": "https://discord.gg/2WpCcy7PFU",
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
-  },
-  "riftatlas-convergence-2": {
-    "name": "https://discord.gg/2WpCcy7PFU",
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
-  },
-  "riftbound-coastal-series-10k-1": {
-    "name": null,
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
-  },
   "riftbound-showdown-manila-2026": {
     "name": "The Elements at Centris, J2RR+JC4, Diliman, Quezon City, Metro Manila, Philippines",
     "city": "Quezon City",
@@ -150,29 +92,5 @@
     "country": "Philippines",
     "lat": 14.641511,
     "lng": 121.041064
-  },
-  "riftbound-tcgarena-cash-showdown": {
-    "name": "https://discord.gg/6qj55AaxVe",
-    "city": null,
-    "state": null,
-    "country": null,
-    "lat": null,
-    "lng": null
-  },
-  "saturday-10000-riftbound-leage-of-legends-tcg-tournament": {
-    "name": "1875 Silver Spur Ln, Kissimmee, FL 34744, USA",
-    "city": "Kissimmee",
-    "state": "Florida",
-    "country": null,
-    "lat": 28.2989444,
-    "lng": -81.3690146
-  },
-  "sunday-5000-riftbound-league-of-legends-tcg-tournament": {
-    "name": "1875 Silver Spur Ln, Kissimmee, FL 34744, USA",
-    "city": "Kissimmee",
-    "state": "Florida",
-    "country": null,
-    "lat": 28.2989444,
-    "lng": -81.3690146
   }
 }

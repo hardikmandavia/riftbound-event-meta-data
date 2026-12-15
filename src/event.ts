@@ -12,7 +12,7 @@ export const SCHEMA = 1;
 export const MIN_PLAYERS = 101;
 
 /** Share of decided matches that must have gone to 2 game wins for an event to count as Bo3. */
-const BO3_SHARE = 0.8;
+export const BO3_SHARE = 0.8;
 
 export type Rejection = { tid: string; name: string; reason: string };
 
@@ -63,6 +63,10 @@ export type EventFile = {
   date: number;
   swissRounds: number;
   topCut: number;
+  /** Where the results came from. Absent on TopDeck's files, which predate the second source. */
+  source?: 'topdeck' | 'boundrift';
+  /** The event's own page. Absent on TopDeck's files: their page is built from the ID. */
+  url?: string;
   playerFields: string[];
   matchFields: string[];
   legends: string[];

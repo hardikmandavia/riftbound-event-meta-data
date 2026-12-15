@@ -2,7 +2,7 @@
   "name": "riftbound-event-meta-data",
   "private": true,
   "type": "module",
-  "description": "Fetches Riftbound Constructed tournament results from TopDeck.gg and publishes them, anonymised, as JSON.",
+  "description": "Fetches Riftbound Constructed tournament results from TopDeck.gg and BoundRift and publishes them, anonymised, as JSON.",
   "engines": { "node": ">=22.16" },
   "scripts": {
     "update": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/update.ts",
