@@ -18,7 +18,7 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 26
+      "events": 28
     }
   ],
   "events": [
@@ -37,6 +37,38 @@
       "file": "events/riftbound-10000-cash-tournament-pro-play-summit.json",
       "source": "topdeck",
       "url": "https://topdeck.gg/event/riftbound-10000-cash-tournament-pro-play-summit"
+    },
+    {
+      "tid": "br-2120123071",
+      "name": "Brazil Showdown",
+      "date": 1797076800,
+      "players": 710,
+      "matches": 2625,
+      "swissRounds": 11,
+      "topCut": 16,
+      "region": "Other",
+      "country": "Brasil",
+      "city": "São José dos Campos -",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120123071.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117745205865032613"
+    },
+    {
+      "tid": "br-2120095776",
+      "name": "Civettoni's Rift Challenge Main Event",
+      "date": 1797071400,
+      "players": 63,
+      "matches": 198,
+      "swissRounds": 7,
+      "topCut": 8,
+      "region": "EU",
+      "country": "Italy",
+      "city": "Roma",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120095776.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117670638477678127"
     },
     {
       "tid": "br-2100000118",

@@ -1,6 +1,6 @@
 # Last update
 
-65 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
+67 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
 
 ## Warnings
 
@@ -11,13 +11,15 @@ None.
 | Period | Label | Events |
 |---|---|---|
 | `RAD+2026-09-18` | Radiance | 39 |
-| `RAD+2026-11-23` | Radiance · November 2026 bans | 26 |
+| `RAD+2026-11-23` | Radiance · November 2026 bans | 28 |
 
 ## Events
 
 | Date | Event | Source | Players | Region | Period | Why |
 |---|---|---|---|---|---|---|
 | 2026-12-12 | Riftbound $10,000 Cash Tournament @ Pro-Play Summit: Baltimore | topdeck | 64 | NA | `RAD+2026-11-23` | 98% of 55 decklists hold RAD cards; past every ban up to 2026-11-23 |
+| 2026-12-12 | Brazil Showdown | boundrift | 710 | Other | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
+| 2026-12-12 | Civettoni's Rift Challenge Main Event | boundrift | 63 | EU | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-12 | City Challenge - Tianjin (Dec 12) | boundrift | 55 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-12 | City Challenge - Shanghai (Dec 12) | boundrift | 128 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-12 | 【城市挑战赛】淄博站-12.12 | boundrift | 66 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
@@ -97,9 +99,6 @@ None.
 - `br-1231364` Constructed Free For All Saturday 5:00pm - Riftbound Regional Championship: Europe: no matches with Legends
 - `br-2120085013` Battleground城市賽 11月22日: no matches with Legends
 - `br-1231365` Constructed Free For All Saturday 12:00pm - Riftbound Regional Championship: Europe: no matches with Legends
-- `br-2120060005` Biggest First Deck Ever !!! 1 st Learn to Play (Player List) at Tree on 3 (Rama 3): no matches with Legends
-- `br-2120060004` Biggest First Deck Ever !!! 1 st Learn to Play (Player List) at Tree on 3 (Rama 3): no matches with Legends
-- `br-2120048871` Biggest First Deck Ever !!! 1 st (Learn to Play+) participation list Portal@Ram2: no matches with Legends
 - `br-2120077252` CardMaster Summoner Skirmish 召喚師爭鋒 第一賽段: no matches with Legends
 - `br-2120072963` Tuesday Evening RADIANCE Nexus Night - Week 4 (Post Ban List): no matches with Legends
 - `br-2120059604` Tuesday Evening RADIANCE Nexus Night - Week 2: no matches with Legends
@@ -107,6 +106,7 @@ None.
 - `br-2120049973` GAG Super Nexus Night - 5 wins for a box <3 (BAN LIST IS EFFECTIVE): no matches with Legends
 - `br-2120085043` Rift European League - Season V - Oasis TCG: no matches with Legends
 - `br-2120079026` Win a Case Tournament: no matches with Legends
+- `br-2120076276` Tuesday Evening RADIANCE Nexus Night - Week 5: no matches with Legends
 - `br-2120069052` Banlist-tesztelős Nexus Night 11.16.: no matches with Legends
 - `br-2120055898` Nexus Night: no matches with Legends
 - `br-2120067030` Nexus Night 11.09.: no matches with Legends
@@ -114,8 +114,6 @@ None.
 - `br-2120078214` 第二彈 召喚師爭鋒 第一賽段: no matches with Legends
 - `br-2120078209` Kaboom 城市賽 2026-11-14: no matches with Legends
 - `br-2120078828` CS League All Pool: no matches with Legends
-- `br-2120046933` 11/01 Gaming Giant Nexus Night: no matches with Legends
-- `br-1234368` CoolStuffCon Orlando 2026- Riftbound Triple Prize Constructed Swiss 10AM: no matches with Legends
 - `br-2120040310` [MFIG] RADIANCE SUMMONER SKIRMISH I: no matches with Legends
 - `br-2120078716` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120068920` Cards Central BO1 Nexus Nights: no matches with Legends
@@ -128,9 +126,7 @@ None.
 - `br-2120084301` Nexus Night @ Hideout: no matches with Legends
 - `br-2120019600` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120034868` Riftbound Nexus Night @ Taps Games: no matches with Legends
-- `br-2120045033` CAPS x YUKAI COLLECTIBLE SHOWDOWN: no matches with Legends
 - `br-2120061546` C&H Nexus Night | 1v1 Constructed | Riftbound: no matches with Legends
-- `br-2120025144` Radiance Double Case Tourney November 1st: no matches with Legends
 - `br-2120021000` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120046356` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120017421` Showdown Battle Grand Tournament: Radiance Summoner Skirmish Tournament 1: no matches with Legends
@@ -138,9 +134,7 @@ None.
 - `br-2120020982` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120085167` Vilemaw's Cup V - Origen: no matches with Legends
 - `br-2120077188` Nexus Night at Mox Bellevue: no matches with Legends
-- `br-2120020924` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120060131` Nexus Night PAP 3/11: no matches with Legends
-- `br-2120034866` Riftbound Nexus Night @ Taps Games: no matches with Legends
 - `br-2120094217` 오리진 코리아 메이저 메인 이벤트: plays an older format (OGN)
 - `br-2120093514` Taiwan Regional Qualifier - Main Event: plays an older format (SFD+2026-03-31)
 - `br-2120040201` [Mind/Blue Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
@@ -158,7 +152,6 @@ None.
 - `br-2120115706` Sealed 1 @ PAX Unplugged: no matches with Legends
 - `br-2120113824` Tuesday Evening RADIANCE Nexus Night - Week 6: no matches with Legends
 - `br-2120095019` Cards Central BO1 Tuesdays: no matches with Legends
-- `br-2120076276` Tuesday Evening RADIANCE Nexus Night - Week 5: no matches with Legends
 - `br-2120122680` Tuesday Evening RADIANCE Nexus Night - Week 7: no matches with Legends
 - `br-2120080544` 召喚師爭鋒-第二賽季: no matches with Legends
 - `br-2120122445` 【鬥樂 一中店】Summoner Skirmish 召喚師爭鋒 第二賽段: no matches with Legends
