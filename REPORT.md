@@ -121,8 +121,8 @@ None.
 - `br-2120056661` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120063533` Sunday 12:00 Constructed (Gen.G Showdown Series): no matches with Legends
 - `br-2120085166` Vilemaw's V Edition: no matches with Legends
+- `br-2120080717` molly: no matches with Legends
 - `br-2120015398` Radiance  Skirmish 1: no matches with Legends
-- `br-2120055914` Nexus Night 11.02.: no matches with Legends
 - `br-2120084301` Nexus Night @ Hideout: no matches with Legends
 - `br-2120019600` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120034868` Riftbound Nexus Night @ Taps Games: no matches with Legends
@@ -134,6 +134,7 @@ None.
 - `br-2120020982` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120085167` Vilemaw's Cup V - Origen: no matches with Legends
 - `br-2120077188` Nexus Night at Mox Bellevue: no matches with Legends
+- `br-2120092750` Nexus Night @ Hideout: no matches with Legends
 - `br-2120060131` Nexus Night PAP 3/11: no matches with Legends
 - `br-2120094217` 오리진 코리아 메이저 메인 이벤트: plays an older format (OGN)
 - `br-2120093514` Taiwan Regional Qualifier - Main Event: plays an older format (SFD+2026-03-31)
@@ -163,11 +164,11 @@ None.
 - `br-2120084093` molly: no matches with Legends
 - `br-2120130656` FREE NEXUS NIGHTS @UNBOX: no matches with Legends
 - `br-2120080720` molly: no matches with Legends
-- `br-2120080717` molly: no matches with Legends
 - `br-2120084090` molly: no matches with Legends
 - `br-2120094198` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120073616` Nexus Nights at RFT: no matches with Legends
 - `br-2120084095` molly: no matches with Legends
+- `br-2120032545` Radiance Skirmish 2: no matches with Legends
 - `br-2120131143` Tuesday Evening RADIANCE Nexus Night - Week 8: no matches with Legends
 - `br-2120084091` molly: no matches with Legends
 - `br-2120040795` Team Net Radiance Summoner Skirmish 2: no matches with Legends
@@ -178,5 +179,4 @@ None.
 - `br-2120080722` molly: no matches with Legends
 - `br-2120110112` Convergence Fest - Nexus Night at Mox Bellevue: no matches with Legends
 - `br-2120042514` Nexus Night: no matches with Legends
-- `br-2120092750` Nexus Night @ Hideout: no matches with Legends
 - `br-2120066483` Nexus Night by Man of Games: no matches with Legends
