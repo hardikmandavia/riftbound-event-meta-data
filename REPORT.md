@@ -1,6 +1,6 @@
 # Last update
 
-67 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
+72 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
 
 ## Warnings
 
@@ -11,12 +11,17 @@ None.
 | Period | Label | Events |
 |---|---|---|
 | `RAD+2026-09-18` | Radiance | 39 |
-| `RAD+2026-11-23` | Radiance · November 2026 bans | 28 |
+| `RAD+2026-11-23` | Radiance · November 2026 bans | 33 |
 
 ## Events
 
 | Date | Event | Source | Players | Region | Period | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | 🏆Mystic Crew Grand Championship 2026 | boundrift | 81 | Other | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
+| 2026-12-19 | City Challenge - Fuzhou (Dec 19) | boundrift | 90 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
+| 2026-12-19 | City Challenge - Wuhan (Dec 19) | boundrift | 66 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
+| 2026-12-19 | City Challenge - Guangzhou (Dec 19) | boundrift | 76 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
+| 2026-12-19 | City Challenge - Nanning (Dec 19) | boundrift | 64 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-12 | Riftbound $10,000 Cash Tournament @ Pro-Play Summit: Baltimore | topdeck | 64 | NA | `RAD+2026-11-23` | 98% of 55 decklists hold RAD cards; past every ban up to 2026-11-23 |
 | 2026-12-12 | Brazil Showdown | boundrift | 710 | Other | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-12 | Civettoni's Rift Challenge Main Event | boundrift | 63 | EU | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
@@ -116,6 +121,7 @@ None.
 - `br-2120078716` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120068920` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120019504` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
+- `br-2120080720` molly: no matches with Legends
 - `br-2120063533` Sunday 12:00 Constructed (Gen.G Showdown Series): no matches with Legends
 - `br-2120085166` Vilemaw's V Edition: no matches with Legends
 - `br-2120080717` molly: no matches with Legends
@@ -150,6 +156,7 @@ None.
 - `br-2120095019` Cards Central BO1 Tuesdays: no matches with Legends
 - `br-2120122680` Tuesday Evening RADIANCE Nexus Night - Week 7: no matches with Legends
 - `br-2120080544` 召喚師爭鋒-第二賽季: no matches with Legends
+- `br-2120133065` Learn to Play @ Comic Fiesta 2026: no matches with Legends
 - `br-2120122445` 【鬥樂 一中店】Summoner Skirmish 召喚師爭鋒 第二賽段: no matches with Legends
 - `br-2120115718` Sealed 3 @ PAX Unplugged: no matches with Legends
 - `br-2120095570` Meta Ray Ban Showdown: no matches with Legends
@@ -158,7 +165,6 @@ None.
 - `br-2120033102` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120084093` molly: no matches with Legends
 - `br-2120130656` FREE NEXUS NIGHTS @UNBOX: no matches with Legends
-- `br-2120080720` molly: no matches with Legends
 - `br-2120084090` molly: no matches with Legends
 - `br-2120094198` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120073616` Nexus Nights at RFT: no matches with Legends
@@ -171,6 +177,7 @@ None.
 - `br-2120015468` Nexus Night (Tue 6:30pm) @ Zen: no matches with Legends
 - `br-2120026264` Skirmish Novembre: no matches with Legends
 - `br-2120015753` Chromatic Games Radiance Summoner Skirmish I (TICKETED EVENT): 30 players
+- `br-2120042520` Nexus Night: no matches with Legends
 - `br-2120080722` molly: no matches with Legends
 - `br-2120110112` Convergence Fest - Nexus Night at Mox Bellevue: no matches with Legends
 - `br-2120042514` Nexus Night: no matches with Legends

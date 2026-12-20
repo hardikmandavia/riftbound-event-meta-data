@@ -299,6 +299,30 @@
     "lat": 22.535772,
     "lng": 114.06211
   },
+  "br-2100000125": {
+    "city": "Fuzhou",
+    "country": "China",
+    "lat": 26.075773,
+    "lng": 119.29991
+  },
+  "br-2100000126": {
+    "city": "Wuhan",
+    "country": "China",
+    "lat": 30.626839,
+    "lng": 114.37708
+  },
+  "br-2100000127": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 23.117464,
+    "lng": 113.30781
+  },
+  "br-2100000128": {
+    "city": "Nanning",
+    "country": "China",
+    "lat": 22.812426,
+    "lng": 108.38263
+  },
   "br-2120034534": {
     "city": "Osijek",
     "country": "Croatia",
@@ -310,6 +334,12 @@
     "country": "Canada",
     "lat": 43.639927,
     "lng": -79.71526
+  },
+  "br-2120089401": {
+    "city": "Hà Nội",
+    "country": "Vietnam",
+    "lat": 21.04568,
+    "lng": 105.79154
   },
   "br-2120092382": {
     "city": null,
