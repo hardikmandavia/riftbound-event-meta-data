@@ -323,6 +323,30 @@
     "lat": 22.812426,
     "lng": 108.38263
   },
+  "br-2100000130": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.231218,
+    "lng": 121.376564
+  },
+  "br-2100000131": {
+    "city": "Chongqing",
+    "country": "China",
+    "lat": 29.534473,
+    "lng": 106.51152
+  },
+  "br-2100000132": {
+    "city": "Shenzhen",
+    "country": "China",
+    "lat": 22.515917,
+    "lng": 113.941216
+  },
+  "br-2100000133": {
+    "city": "Changzhou",
+    "country": "China",
+    "lat": null,
+    "lng": null
+  },
   "br-2120034534": {
     "city": "Osijek",
     "country": "Croatia",
@@ -364,6 +388,12 @@
     "country": "USA",
     "lat": 36.133007,
     "lng": -115.15346
+  },
+  "br-2120134173": {
+    "city": "CDMX",
+    "country": "México",
+    "lat": 19.43302,
+    "lng": -99.151825
   },
   "br-915908": {
     "city": "Orlando",
