@@ -99,15 +99,10 @@ None.
 
 - `br-2120076822` Gen.G Showdown Series: no matches with Legends
 - `br-2120078234` DEMACIA - RUNES LEAGUE EVENTS - BOLOGNA: no matches with Legends
-- `br-1227240` 2v2 Team Constructed Saturday 11:00am - Riftbound Regional Championship: Europe: no matches with Legends
-- `br-1231375` Team Trios Constructed Saturday 3:00pm - Riftbound Regional Championship: Europe: no matches with Legends
 - `br-1227243` 2v2 Team Constructed Sunday 1:00pm - Riftbound Regional Championship: Europe: no matches with Legends
-- `br-1227242` 2v2 Team Constructed Saturday 4:00pm - Riftbound Regional Championship: Europe: no matches with Legends
-- `br-1231364` Constructed Free For All Saturday 5:00pm - Riftbound Regional Championship: Europe: no matches with Legends
 - `br-2120085013` Battleground城市賽 11月22日: no matches with Legends
 - `br-2120040201` [Mind/Blue Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
 - `br-2120040200` [Fure/Red Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
-- `br-1231365` Constructed Free For All Saturday 12:00pm - Riftbound Regional Championship: Europe: no matches with Legends
 - `br-2120092270` 【鬥樂 一中店】Summoner Skirmish 召喚師爭鋒 第一賽段: no matches with Legends
 - `br-2120077252` CardMaster Summoner Skirmish 召喚師爭鋒 第一賽段: no matches with Legends
 - `br-2120072963` Tuesday Evening RADIANCE Nexus Night - Week 4 (Post Ban List): no matches with Legends
@@ -130,7 +125,6 @@ None.
 - `br-2120040310` [MFIG] RADIANCE SUMMONER SKIRMISH I: no matches with Legends
 - `br-2120078716` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120068920` Cards Central BO1 Nexus Nights: no matches with Legends
-- `br-2120019504` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120080720` molly: no matches with Legends
 - `br-2120063533` Sunday 12:00 Constructed (Gen.G Showdown Series): no matches with Legends
 - `br-2120085166` Vilemaw's V Edition: no matches with Legends
@@ -148,6 +142,7 @@ None.
 - `br-2120085167` Vilemaw's Cup V - Origen: no matches with Legends
 - `br-2120077188` Nexus Night at Mox Bellevue: no matches with Legends
 - `br-2120092750` Nexus Night @ Hideout: no matches with Legends
+- `br-2120066483` Nexus Night by Man of Games: no matches with Legends
 - `br-2120094217` 오리진 코리아 메이저 메인 이벤트: plays an older format (OGN)
 - `br-2120093514` Taiwan Regional Qualifier - Main Event: plays an older format (SFD+2026-03-31)
 - `br-2120115664` Gold Rush 2026 1v1 Saturday at BAYANIHAN CENTER: no matches with Legends
@@ -175,6 +170,7 @@ None.
 - `br-2120073616` Nexus Nights at RFT: no matches with Legends
 - `br-2120084095` molly: no matches with Legends
 - `br-2120032545` Radiance Skirmish 2: no matches with Legends
+- `br-2120132879` Mythic Goblins Christmas CHAOS DRAFT: no matches with Legends
 - `br-2120131143` Tuesday Evening RADIANCE Nexus Night - Week 8: no matches with Legends
 - `br-2120084091` molly: no matches with Legends
 - `br-2120055272` molly: no matches with Legends
@@ -186,4 +182,3 @@ None.
 - `br-2120110112` Convergence Fest - Nexus Night at Mox Bellevue: no matches with Legends
 - `br-2120042514` Nexus Night: no matches with Legends
 - `br-2120133134` TAIYO TCG CHRISTMAS NEXUS NIGHT: no matches with Legends
-- `br-2120066483` Nexus Night by Man of Games: no matches with Legends
