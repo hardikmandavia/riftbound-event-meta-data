@@ -99,7 +99,6 @@ None.
 
 - `br-2120076822` Gen.G Showdown Series: no matches with Legends
 - `br-2120078234` DEMACIA - RUNES LEAGUE EVENTS - BOLOGNA: no matches with Legends
-- `br-1227243` 2v2 Team Constructed Sunday 1:00pm - Riftbound Regional Championship: Europe: no matches with Legends
 - `br-2120085013` Battleground城市賽 11月22日: no matches with Legends
 - `br-2120040201` [Mind/Blue Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
 - `br-2120040200` [Fure/Red Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
@@ -111,7 +110,8 @@ None.
 - `br-2120072962` Tuesday Evening RADIANCE Nexus Night - Week 3: no matches with Legends
 - `br-2120049973` GAG Super Nexus Night - 5 wins for a box <3 (BAN LIST IS EFFECTIVE): no matches with Legends
 - `br-2120085043` Rift European League - Season V - Oasis TCG: no matches with Legends
-- `br-2120079026` Win a Case Tournament: no matches with Legends
+- `br-2120113824` Tuesday Evening RADIANCE Nexus Night - Week 6: no matches with Legends
+- `br-2120095019` Cards Central BO1 Tuesdays: no matches with Legends
 - `br-2120076276` Tuesday Evening RADIANCE Nexus Night - Week 5: no matches with Legends
 - `br-2120080544` 召喚師爭鋒-第二賽季: no matches with Legends
 - `br-2120069052` Banlist-tesztelős Nexus Night 11.16.: no matches with Legends
@@ -132,7 +132,7 @@ None.
 - `br-2120015398` Radiance  Skirmish 1: no matches with Legends
 - `br-2120084301` Nexus Night @ Hideout: no matches with Legends
 - `br-2120019600` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
-- `br-2120034868` Riftbound Nexus Night @ Taps Games: no matches with Legends
+- `br-2120015468` Nexus Night (Tue 6:30pm) @ Zen: no matches with Legends
 - `br-2120026264` Skirmish Novembre: no matches with Legends
 - `br-2120021000` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120017421` Showdown Battle Grand Tournament: Radiance Summoner Skirmish Tournament 1: no matches with Legends
@@ -141,6 +141,7 @@ None.
 - `br-2120020982` Magitek Game's Nexus Night: no matches with Legends
 - `br-2120085167` Vilemaw's Cup V - Origen: no matches with Legends
 - `br-2120077188` Nexus Night at Mox Bellevue: no matches with Legends
+- `br-2120042514` Nexus Night: no matches with Legends
 - `br-2120092750` Nexus Night @ Hideout: no matches with Legends
 - `br-2120066483` Nexus Night by Man of Games: no matches with Legends
 - `br-2120094217` 오리진 코리아 메이저 메인 이벤트: plays an older format (OGN)
@@ -153,8 +154,6 @@ None.
 - `br-2120115710` Sealed 2 @ PAX Unplugged: no matches with Legends
 - `br-2120115732` Sealed 6 @ PAX Unplugged: no matches with Legends
 - `br-2120115706` Sealed 1 @ PAX Unplugged: no matches with Legends
-- `br-2120113824` Tuesday Evening RADIANCE Nexus Night - Week 6: no matches with Legends
-- `br-2120095019` Cards Central BO1 Tuesdays: no matches with Legends
 - `br-2120122680` Tuesday Evening RADIANCE Nexus Night - Week 7: no matches with Legends
 - `br-2120133065` Learn to Play @ Comic Fiesta 2026: no matches with Legends
 - `br-2120122445` 【鬥樂 一中店】Summoner Skirmish 召喚師爭鋒 第二賽段: no matches with Legends
@@ -176,9 +175,7 @@ None.
 - `br-2120055272` molly: no matches with Legends
 - `br-2120040795` Team Net Radiance Summoner Skirmish 2: no matches with Legends
 - `br-2120117357` Cards Central BO1 Tuesday: no matches with Legends
-- `br-2120015468` Nexus Night (Tue 6:30pm) @ Zen: no matches with Legends
 - `br-2120015753` Chromatic Games Radiance Summoner Skirmish I (TICKETED EVENT): 30 players
 - `br-2120042520` Nexus Night: no matches with Legends
 - `br-2120110112` Convergence Fest - Nexus Night at Mox Bellevue: no matches with Legends
-- `br-2120042514` Nexus Night: no matches with Legends
 - `br-2120133134` TAIYO TCG CHRISTMAS NEXUS NIGHT: no matches with Legends
