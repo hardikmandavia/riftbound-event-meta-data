@@ -115,7 +115,6 @@ None.
 - `br-2120076276` Tuesday Evening RADIANCE Nexus Night - Week 5: no matches with Legends
 - `br-2120080544` 召喚師爭鋒-第二賽季: no matches with Legends
 - `br-2120069052` Banlist-tesztelős Nexus Night 11.16.: no matches with Legends
-- `br-2120067030` Nexus Night 11.09.: no matches with Legends
 - `br-2120095570` Meta Ray Ban Showdown: no matches with Legends
 - `br-2120093020` 【General Card Shop 啟德】《符文戰場》Summoner Skirmish 第二賽季 城市賽: no matches with Legends
 - `br-2120077607` Nexus Night 11.23.: no matches with Legends
@@ -129,6 +128,7 @@ None.
 - `br-2120063533` Sunday 12:00 Constructed (Gen.G Showdown Series): no matches with Legends
 - `br-2120085166` Vilemaw's V Edition: no matches with Legends
 - `br-2120080717` molly: no matches with Legends
+- `br-2120084090` molly: no matches with Legends
 - `br-2120015398` Radiance  Skirmish 1: no matches with Legends
 - `br-2120084301` Nexus Night @ Hideout: no matches with Legends
 - `br-2120019600` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
@@ -146,6 +146,7 @@ None.
 - `br-2120066483` Nexus Night by Man of Games: no matches with Legends
 - `br-2120094217` 오리진 코리아 메이저 메인 이벤트: plays an older format (OGN)
 - `br-2120093514` Taiwan Regional Qualifier - Main Event: plays an older format (SFD+2026-03-31)
+- `br-2120133359` Learn to Play @ Comic Fiesta 2026: no matches with Legends
 - `br-2120115664` Gold Rush 2026 1v1 Saturday at BAYANIHAN CENTER: no matches with Legends
 - `br-2120115727` Nexus Night 2 @ PAX Unplugged: no matches with Legends
 - `br-2120115715` Nexus Night 1 @ PAX Unplugged: no matches with Legends
@@ -164,7 +165,6 @@ None.
 - `br-2120033102` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120084093` molly: no matches with Legends
 - `br-2120130656` FREE NEXUS NIGHTS @UNBOX: no matches with Legends
-- `br-2120084090` molly: no matches with Legends
 - `br-2120094198` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120073616` Nexus Nights at RFT: no matches with Legends
 - `br-2120084095` molly: no matches with Legends
