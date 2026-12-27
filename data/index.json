@@ -18,10 +18,26 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 38
+      "events": 39
     }
   ],
   "events": [
+    {
+      "tid": "br-2120119884",
+      "name": "Showdown Battle Grand Tournament Final 2026",
+      "date": 1798250400,
+      "players": 53,
+      "matches": 196,
+      "swissRounds": 9,
+      "topCut": 8,
+      "region": "Other",
+      "country": "Việt Nam",
+      "city": "Hồ Chí Minh",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120119884.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117727114684113196"
+    },
     {
       "tid": "br-2100000130",
       "name": "City Challenge - Shanghai (Dec 20)",
