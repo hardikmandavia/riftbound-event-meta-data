@@ -18,10 +18,27 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 39
+      "events": 42
     }
   ],
   "events": [
+    {
+      "tid": "br-2100000136",
+      "name": "City Challenge - Shenzhen (Dec 27)",
+      "date": 1798329600,
+      "players": 79,
+      "matches": 0,
+      "swissRounds": 0,
+      "topCut": 0,
+      "region": "CN",
+      "country": "China",
+      "city": "Shenzhen",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2100000136.json",
+      "source": "boundrift",
+      "url": "https://lol.playloltcg.com/",
+      "results": "standings"
+    },
     {
       "tid": "br-2120119884",
       "name": "Showdown Battle Grand Tournament Final 2026",
@@ -37,6 +54,40 @@
       "file": "events/br-2120119884.json",
       "source": "boundrift",
       "url": "https://events.playriftbound.com/en-US/events/117727114684113196"
+    },
+    {
+      "tid": "br-2100000135",
+      "name": "City Challenge - Shanghai (Dec 26)",
+      "date": 1798243200,
+      "players": 83,
+      "matches": 0,
+      "swissRounds": 0,
+      "topCut": 0,
+      "region": "CN",
+      "country": "China",
+      "city": "Shanghai",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2100000135.json",
+      "source": "boundrift",
+      "url": "https://lol.playloltcg.com/",
+      "results": "standings"
+    },
+    {
+      "tid": "br-2100000137",
+      "name": "City Challenge - Guangzhou (Dec 26)",
+      "date": 1798243200,
+      "players": 106,
+      "matches": 0,
+      "swissRounds": 0,
+      "topCut": 0,
+      "region": "CN",
+      "country": "China",
+      "city": "Guangzhou",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2100000137.json",
+      "source": "boundrift",
+      "url": "https://lol.playloltcg.com/",
+      "results": "standings"
     },
     {
       "tid": "br-2100000130",

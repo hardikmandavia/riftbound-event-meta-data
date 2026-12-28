@@ -347,6 +347,24 @@
     "lat": null,
     "lng": null
   },
+  "br-2100000135": {
+    "city": "Shanghai",
+    "country": "China",
+    "lat": 31.250277,
+    "lng": 121.48318
+  },
+  "br-2100000136": {
+    "city": "Shenzhen",
+    "country": "China",
+    "lat": 22.564753,
+    "lng": 114.10615
+  },
+  "br-2100000137": {
+    "city": "Guangzhou",
+    "country": "China",
+    "lat": 23.13423,
+    "lng": 113.33941
+  },
   "br-2120034534": {
     "city": "Osijek",
     "country": "Croatia",
