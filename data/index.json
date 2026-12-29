@@ -18,7 +18,7 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 42
+      "events": 43
     }
   ],
   "events": [
@@ -85,6 +85,23 @@
       "city": "Guangzhou",
       "period": "RAD+2026-11-23",
       "file": "events/br-2100000137.json",
+      "source": "boundrift",
+      "url": "https://lol.playloltcg.com/",
+      "results": "standings"
+    },
+    {
+      "tid": "br-2100000140",
+      "name": "City Challenge - Qingdao (Dec 26)",
+      "date": 1798243200,
+      "players": 66,
+      "matches": 0,
+      "swissRounds": 0,
+      "topCut": 0,
+      "region": "CN",
+      "country": "China",
+      "city": "Qingdao",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2100000140.json",
       "source": "boundrift",
       "url": "https://lol.playloltcg.com/",
       "results": "standings"
