@@ -18,10 +18,26 @@
       "provisional": false,
       "wave": "2026-11-23",
       "label": "Radiance · November 2026 bans",
-      "events": 43
+      "events": 44
     }
   ],
   "events": [
+    {
+      "tid": "br-2120130131",
+      "name": "Cookie Clash #1",
+      "date": 1798448400,
+      "players": 89,
+      "matches": 259,
+      "swissRounds": 6,
+      "topCut": 0,
+      "region": "EU",
+      "country": "Germany",
+      "city": "Karlsruhe-Mühlburg",
+      "period": "RAD+2026-11-23",
+      "file": "events/br-2120130131.json",
+      "source": "boundrift",
+      "url": "https://events.playriftbound.com/en-US/events/117728526816331896"
+    },
     {
       "tid": "br-2100000136",
       "name": "City Challenge - Shenzhen (Dec 27)",

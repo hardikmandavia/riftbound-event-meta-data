@@ -1,6 +1,6 @@
 # Last update
 
-82 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
+83 events in 2 format periods. Current format `RAD+2026-11-23`, previous `RAD+2026-09-18`; anything newer is kept too, and older formats are dropped.
 
 ## Warnings
 
@@ -11,12 +11,13 @@ None.
 | Period | Label | Events |
 |---|---|---|
 | `RAD+2026-09-18` | Radiance | 39 |
-| `RAD+2026-11-23` | Radiance · November 2026 bans | 43 |
+| `RAD+2026-11-23` | Radiance · November 2026 bans | 44 |
 
 ## Events
 
 | Date | Event | Source | Players | Region | Period | Why |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | Cookie Clash #1 | boundrift | 89 | EU | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-27 | City Challenge - Shenzhen (Dec 27) | boundrift | 79 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-26 | Showdown Battle Grand Tournament Final 2026 | boundrift | 53 | Other | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
 | 2026-12-26 | City Challenge - Shanghai (Dec 26) | boundrift | 83 | CN | `RAD+2026-11-23` | placed by date: no decklists; past every ban up to 2026-11-23 |
@@ -127,7 +128,6 @@ None.
 - `br-2120076276` Tuesday Evening RADIANCE Nexus Night - Week 5: no matches with Legends
 - `br-2120122680` Tuesday Evening RADIANCE Nexus Night - Week 7: no matches with Legends
 - `br-2120080544` 召喚師爭鋒-第二賽季: no matches with Legends
-- `br-2120069052` Banlist-tesztelős Nexus Night 11.16.: no matches with Legends
 - `br-2120115718` Sealed 3 @ PAX Unplugged: no matches with Legends
 - `br-2120095570` Meta Ray Ban Showdown: no matches with Legends
 - `br-2120093020` 【General Card Shop 啟德】《符文戰場》Summoner Skirmish 第二賽季 城市賽: no matches with Legends
