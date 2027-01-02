@@ -114,7 +114,6 @@ None.
 - `br-2120115715` Nexus Night 1 @ PAX Unplugged: no matches with Legends
 - `br-2120040200` [Fure/Red Pod] Rift100 1v1 SAT 28NOV26 @ Esplanade Ratchada: no matches with Legends
 - `br-2120092270` 【鬥樂 一中店】Summoner Skirmish 召喚師爭鋒 第一賽段: no matches with Legends
-- `br-2120072963` Tuesday Evening RADIANCE Nexus Night - Week 4 (Post Ban List): no matches with Legends
 - `br-2120080057` 諾亞方舟西屯店 招喚師爭鋒 S2: no matches with Legends
 - `br-2120115722` Sealed 4 @ PAX Unplugged: no matches with Legends
 - `br-2120115710` Sealed 2 @ PAX Unplugged: no matches with Legends
@@ -136,12 +135,12 @@ None.
 - `br-2120115728` Sealed 5 @ PAX Unplugged: no matches with Legends
 - `br-2120033102` Friday Evening Nexus Nights - Grail and Grade: no matches with Legends
 - `br-2120084093` molly: no matches with Legends
-- `br-2120078716` Cards Central BO1 Nexus Nights: no matches with Legends
 - `br-2120080720` molly: no matches with Legends
 - `br-2120063533` Sunday 12:00 Constructed (Gen.G Showdown Series): no matches with Legends
 - `br-2120085166` Vilemaw's V Edition: no matches with Legends
 - `br-2120080717` molly: no matches with Legends
 - `br-2120084090` molly: no matches with Legends
+- `br-2120094198` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120073616` Nexus Nights at RFT: no matches with Legends
 - `br-2120084095` molly: no matches with Legends
 - `br-2120084301` Nexus Night @ Hideout: no matches with Legends
@@ -170,7 +169,6 @@ None.
 - `br-2120131270` Island TCG 城市賽 Summoner Skirmish: plays an older format (SFD+2026-03-31)
 - `br-2120062418` Chromatic Games Radiance Summoner Skirmish II (TICKETED EVENT): 42 players
 - `br-2120130656` FREE NEXUS NIGHTS @UNBOX: no matches with Legends
-- `br-2120094198` RWT Collective - Wednesday Nexus Night (Bo1): no matches with Legends
 - `br-2120083376` Nexus Day de Noel: no matches with Legends
 - `br-2120032545` Radiance Skirmish 2: no matches with Legends
 - `br-2120132879` Mythic Goblin Christmas CHAOS DRAFT: no matches with Legends
